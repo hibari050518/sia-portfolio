@@ -7,8 +7,8 @@ import AtmosPage from '../components/AtmosPage'
 import { Reveal } from '../components/Atmosphere'
 import SiteFooter from '../components/SiteFooter'
 import { LINE_ID, isProdHost } from '../config'
-import { infoLinkLive, SERVICES, FOOTER } from '../content/site'
-import { focusMap } from '../lib/photo'
+import { infoLinkLive, SERVICES, FOOTER, INFO_PAGES } from '../content/site'
+import { focusMap, UI_FONT } from '../lib/photo'
 
 // 預約：入口頁。每條路一張卡片（圖在上、字在下，不疊在作品上），
 // 點進去是各自的服務與流程；下面是工作城市與須知。
@@ -96,6 +96,8 @@ export default function Booking() {
     { key:'custom', href: lineUrl, img: customImg, pos: focus[customImg], en:'Custom Design', title: t('customTitle', lang), line: t('customText', lang) },
   ]
   const avail = SERVICES?.availability
+  const notesLive = infoLinkLive('booking-notes', isProdHost())
+  const notes = notesLive ? INFO_PAGES.find(p => p.slug === 'booking-notes') : null
   const link = { fontSize:'12px', letterSpacing:'2.5px', color:'rgba(255,255,255,0.7)', padding:'12px 2px', textDecoration:'none' }
 
   return (
@@ -114,6 +116,33 @@ export default function Booking() {
         {paths.map((p, i) => <Reveal key={p.key} delay={550 + i * 120} style={{ height:'100%' }}><PathCard p={p} m={m} i={i} /></Reveal>)}
       </div>
 
+      {/* 預約前須知：選好路之後、行動之前要先知道的事 */}
+      {notes?.keyPoints && (
+        <Reveal style={{ marginTop: m ? '44px' : '64px', textAlign:'left', border:'1px solid rgba(200,145,110,0.45)',
+          background:'rgba(200,145,110,0.05)', padding: m ? '24px 20px 14px' : '30px 34px 18px' }}>
+          <p style={{ ...eyebrow, color: WARM, marginBottom:'8px' }}>{notes.en}</p>
+          <h2 style={serif(m ? '23px' : '26px', { color:'rgba(255,255,255,0.95)', marginBottom:'16px' })}>{t('bookingNotes', lang)}</h2>
+          <ul style={{ listStyle:'none', padding:0, margin:0 }}>
+            {notes.keyPoints.map((k, i) => (
+              <li key={i}>
+                <Link to={'/info/booking-notes?s=' + k.s} style={{ position:'relative', display:'flex', justifyContent:'space-between', gap:'12px',
+                  padding:'13px 0 13px 18px', textDecoration:'none', fontFamily: UI_FONT, fontSize: m ? '14.5px' : '15px', lineHeight:1.8,
+                  color:'rgba(255,255,255,0.86)', borderTop: i ? '1px solid rgba(255,255,255,0.08)' : 'none' }}>
+                  <span aria-hidden="true" style={{ position:'absolute', left:0, top:'24px', width:'5px', height:'5px', borderRadius:'50%',
+                    background: WARM, boxShadow:'0 0 6px 1px rgba(200,145,110,0.6)' }} />
+                  <span>{k.text}</span>
+                  <span aria-hidden="true" style={{ flex:'none', color:'rgba(255,255,255,0.35)' }}>›</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div style={{ textAlign:'center', marginTop:'12px' }}>
+            <Link to="/info/booking-notes" style={{ display:'inline-block', padding:'12px 4px', fontSize:'12px', letterSpacing:'3px',
+              color: WARM, borderBottom:`1px solid ${WARM}` }}>{t('readNotes', lang) + ' →'}</Link>
+          </div>
+        </Reveal>
+      )}
+
       {/* 工作城市 */}
       <Reveal style={{ marginTop: m ? '56px' : '80px' }}>
         <p style={{ ...eyebrow, marginBottom:'12px' }}>{avail ? avail.en : 'Cities'}</p>
@@ -130,7 +159,7 @@ export default function Booking() {
       </Reveal>
 
       <Reveal style={{ display:'flex', flexWrap:'wrap', justifyContent:'center', gap:'4px 26px', marginTop:'18px' }}>
-        {infoLinkLive('booking-notes', isProdHost()) && <Link to="/info/booking-notes" style={link}>{t('bookingNotes', lang)}</Link>}
+        {notesLive && !notes?.keyPoints && <Link to="/info/booking-notes" style={link}>{t('bookingNotes', lang)}</Link>}
         <Link to="/faq" style={link}>{t('faq', lang)}</Link>
         <a href={`https://line.me/R/ti/p/${LINE_ID}`} target="_blank" rel="noopener noreferrer" style={{ ...link, color: WARM }}>
           {'LINE ' + LINE_ID + ' →'}</a>

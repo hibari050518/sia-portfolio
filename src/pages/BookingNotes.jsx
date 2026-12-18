@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, Navigate } from 'react-router-dom'
+import { Link, Navigate, useSearchParams } from 'react-router-dom'
 import { useLang, t } from '../context/LangContext'
 import { useIsMobile } from '../hooks/useIsMobile'
 import { usePageMeta } from '../hooks/usePageTitle'
@@ -40,12 +40,13 @@ export default function BookingNotes() {
   const { lang } = useLang()
   const m = useIsMobile()
   const page = INFO_PAGES.find(p => p.slug === 'booking-notes' && (!isProdHost() || !p.draft))
-  const [cur, setCur] = useState(0)
+  const [params] = useSearchParams()
+  const [cur, setCur] = useState(() => Math.max(0, (parseInt(params.get('s'), 10) || 1) - 1))
   usePageMeta({ title: page ? tx(page.title, lang) : t('notFound', lang), description: page ? page.intro.join('').replace(/\n/g, '') : '' })
   if (!page || !page.sections) return <Navigate to="/booking" replace />
 
   const secs = page.sections
-  const sec = secs[cur]
+  const sec = secs[Math.min(cur, secs.length - 1)]
   const go = (i) => setCur(Math.max(0, Math.min(secs.length - 1, i)))
   const onKey = (e) => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1) }
   const small = { fontSize:'12px', letterSpacing:'2.5px', padding:'12px 2px', minHeight:'44px', cursor:'pointer' }

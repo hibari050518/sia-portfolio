@@ -337,11 +337,16 @@ export default function Services() {
 
         {/* 下一步 */}
         <div style={{ textAlign:'center', marginTop: m ? '46px' : '60px', display:'flex', flexDirection:'column', alignItems:'center', gap:'14px' }}>
+          <Link to="/info/booking-notes" style={{ display:'flex', alignItems:'center', gap:'10px', padding:'12px 18px', textDecoration:'none',
+            border:'1px solid rgba(200,145,110,0.45)', background:'rgba(200,145,110,0.05)', fontSize:'13.5px', letterSpacing:'1px',
+            color:'rgba(255,255,255,0.85)', marginBottom:'6px' }}>
+            <span aria-hidden="true" style={{ width:'5px', height:'5px', borderRadius:'50%', background: WARM, boxShadow:'0 0 6px 1px rgba(200,145,110,0.6)' }} />
+            {t('notesReminder', lang)}<span aria-hidden="true" style={{ color: WARM }}>→</span>
+          </Link>
           {item.cta && <Link to={item.cta.to} style={{ ...ctaStyle, border:`1px solid ${WARM}`, color: WARM }}>{item.cta.text + ' →'}</Link>}
           {item.key === 'custom' && <a href={lineUrl} target="_blank" rel="noopener noreferrer"
             style={{ ...ctaStyle, border:`1px solid ${WARM}`, color: WARM }}>{t('customCta', lang) + ' →'}</a>}
           <div style={{ display:'flex', gap:'26px' }}>
-            <Link to="/info/booking-notes" style={{ fontSize:'12px', letterSpacing:'2.5px', color:'rgba(255,255,255,0.65)', padding:'12px 2px' }}>{t('bookingNotes', lang)}</Link>
             <Link to="/faq" style={{ fontSize:'12px', letterSpacing:'2.5px', color:'rgba(255,255,255,0.65)', padding:'12px 2px' }}>{t('faq', lang)}</Link>
           </div>
         </div>

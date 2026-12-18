@@ -158,7 +158,25 @@ export default {
         "cta": {
           "text": "服務與流程",
           "to": "/services"
-        }
+        },
+        "keyPoints": [
+          {
+            "text": "僅接受年滿法定年齡20歲的客人刺青。",
+            "s": 2
+          },
+          {
+            "text": "不使用麻藥。",
+            "s": 2
+          },
+          {
+            "text": "若有皮膚問題、特殊體質或疾病史，請於預約前主動告知，以確保安全與評估。",
+            "s": 3
+          },
+          {
+            "text": "預約時間限改期一次，如須改期請在刺青日期前五天提出。",
+            "s": 4
+          }
+        ]
       },
     { slug: 'faq', title: { zh: '常見問題', en: 'FAQ', ko: '자주 묻는 질문' }, draft: true, blocks: [] },
     { slug: 'privacy', title: { zh: '隱私政策', en: 'Privacy policy', ko: '개인정보 처리방침' }, draft: true, blocks: [] },
