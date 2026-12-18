@@ -73,6 +73,17 @@ export default function Booking() {
         <Link to="/faq" style={{ fontSize:'12px', letterSpacing:'2px',
           color:'rgba(255,255,255,0.6)', padding:'10px 0' }}>{t('faq', lang)}</Link>
       </div>
+      {SERVICES?.availability && (
+        <div style={{ marginTop: isMobile ? '26px' : '34px', ...rise(1.25) }}>
+          <span aria-hidden="true" style={{ display:'block', width:'48px', height:'1px', background:'rgba(255,255,255,0.22)', margin:'0 auto 22px' }} />
+          <p style={{ fontSize:'11px', letterSpacing:'4px', textTransform:'uppercase', color:'var(--ocean)', marginBottom:'10px' }}>{SERVICES.availability.en}</p>
+          <h2 style={{ fontFamily:'var(--serif)', fontStyle:'italic', fontWeight:300, fontSize: isMobile ? '19px' : '22px',
+            color:'rgba(255,255,255,0.9)', marginBottom:'14px' }}>{SERVICES.availability.title}</h2>
+          {SERVICES.availability.text.map((x, i) => (
+            <p key={i} style={{ whiteSpace:'pre-line', fontSize:'13.5px', lineHeight:1.95, color:'rgba(255,255,255,0.68)', marginBottom:'12px' }}>{x}</p>
+          ))}
+        </div>
+      )}
     </div>
   )
 
