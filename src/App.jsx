@@ -9,6 +9,7 @@ import FlashSeries from './pages/FlashSeries'
 import FlashDetail from './pages/FlashDetail'
 import LoadingPage from './pages/LoadingPage'
 import Services from './pages/Services'
+import BookingNotes from './pages/BookingNotes'
 import About from './pages/About'
 import Booking from './pages/Booking'
 import Journal from './pages/Journal'
@@ -34,6 +35,7 @@ function Layout() {
         <Route path="/flash/:series"       element={<FlashSeries />} />
         <Route path="/flash/:series/:id"   element={<FlashDetail />} />
         <Route path="/loading"             element={<LoadingPage />} />
+        <Route path="/info/booking-notes"  element={<BookingNotes />} />
         <Route path="/services"            element={<Services />} />
         <Route path="/services/:key"       element={<Services />} />
         <Route path="/about"               element={<About />} />

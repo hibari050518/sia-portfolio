@@ -39,3 +39,7 @@ export const MOBILE_PHOTO_FRAME = {
   top: 'var(--topbar)', bottom: 'calc(62px + env(safe-area-inset-bottom, 0px))',
   overflow: 'hidden',
 }
+
+// 規則、重點這類實用資訊用系統字型顯示數字（網站的英文字型數字高低不一，「5-10」「20 歲」會看不清楚）
+// 中文字原本就是系統字型，所以看起來不會變
+export const UI_FONT = '-apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif'

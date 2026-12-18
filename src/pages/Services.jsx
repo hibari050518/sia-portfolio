@@ -10,7 +10,7 @@ import { Reveal, ContentBlocks } from '../components/Atmosphere'
 import SiteFooter from '../components/SiteFooter'
 import { SERVICES as S } from '../content/site'
 import { LINE_ID } from '../config'
-import { focusMap } from '../lib/photo'
+import { focusMap, UI_FONT } from '../lib/photo'
 
 // 服務與流程：三個服務各自一頁（/services/life、/services/flash、/services/custom）。
 // 上方的星點切換固定在畫面上，隨時可以換；流程一次只看一步，不會越拉越長。
@@ -144,7 +144,7 @@ function Sheet({ title, onClose, children, m }) {
           <button ref={closeRef} type="button" onClick={onClose} aria-label="關閉" style={{ width:'44px', height:'44px', flex:'none',
             fontSize:'22px', color:'rgba(255,255,255,0.75)', cursor:'pointer' }}>×</button>
         </div>
-        <div style={{ paddingTop:'8px' }}>{children}</div>
+        <div style={{ paddingTop:'8px', fontFamily: UI_FONT }}>{children}</div>
       </div>
     </div>,
     document.body
@@ -196,7 +196,7 @@ function Stepper({ flow, m, lang }) {
           <ul style={{ listStyle:'none', padding:0, margin:'0 auto', maxWidth:'460px', textAlign:'left',
             border:'1px solid rgba(255,255,255,0.12)', background:'rgba(255,255,255,0.02)' }}>
             {st.points.map((pt, i) => (
-              <li key={i} style={{ position:'relative', padding:'13px 16px 13px 38px', fontSize:'14.5px', lineHeight:1.75, fontVariantNumeric:'lining-nums',
+              <li key={i} style={{ position:'relative', padding:'13px 16px 13px 38px', fontSize:'14.5px', lineHeight:1.75, fontFamily: UI_FONT,
                 color:'rgba(255,255,255,0.86)', borderTop: i ? '1px solid rgba(255,255,255,0.08)' : 'none' }}>
                 <span aria-hidden="true" style={{ position:'absolute', left:'17px', top:'22px', width:'5px', height:'5px', borderRadius:'50%',
                   background: WARM, boxShadow:'0 0 6px 1px rgba(200,145,110,0.6)' }} />
