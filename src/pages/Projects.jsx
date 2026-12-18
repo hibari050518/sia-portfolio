@@ -9,9 +9,10 @@ import { MobileTopBar, MobileTabBar } from '../components/MobileNav'
 import SiteNav from '../components/SiteNav'
 import { PROJECTS, projectStatus, projectDates } from '../content/site'
 import { PROD_HOSTS } from '../config'
-import { TEXT_SHADOW, focusMap } from '../lib/photo'
+import { TEXT_SHADOW, focusMap, MOBILE_PHOTO_FRAME } from '../lib/photo'
+import { StarField } from '../components/Atmosphere'
 
-const BG = '#111'
+const BG = '#0e0e0e'
 const STYLE = '@keyframes kenBurns{0%{transform:scale(1)}100%{transform:scale(1.065) translate(0,-0.4%)}}'
   + '@keyframes projIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}'
 
@@ -59,7 +60,8 @@ export default function Projects() {
   usePageMeta({ title: t('projects', lang), description: list.map(p => p.title).join('、') })
 
   const pool  = (works || []).filter(w => w.image_url).map(w => w.image_url)
-  const bgFor = (i) => list[i]?.cover || (pool.length ? pool[(i * 3 + 1) % pool.length] : '')
+  // 計畫頁先不放照片：只有在 Notion 填了封面才顯示
+  const bgFor = (i) => list[i]?.cover || ''
   const total = list.length
   const item  = list[activeIdx]
   const bg    = bgFor(activeIdx)
@@ -82,6 +84,8 @@ export default function Projects() {
 
   const background = (
     <>
+      {!bg && <StarField />}
+      <div style={isMobile ? MOBILE_PHOTO_FRAME : { position:'absolute', inset:0 }}>
       {prevImgRef.current && <img src={prevImgRef.current} alt="" style={{ position:'absolute', inset:0, width:'100%', height:'100%', objectFit:'cover', objectPosition: focus[prevImgRef.current] || 'center', filter:'brightness(0.9)' }} />}
       {bg && <img key={activeIdx} src={bg} alt="" onLoad={() => setImgLoaded(true)} style={{ position:'absolute', inset:0,
         width:'100%', height:'100%', objectFit:'cover', objectPosition: focus[bg] || 'center', filter:'brightness(0.9)', opacity: imgLoaded ? 1 : 0,
@@ -90,6 +94,7 @@ export default function Projects() {
         background: isMobile
           ? 'linear-gradient(to bottom, rgba(14,14,14,0.55) 0%, rgba(14,14,14,0) 16%, rgba(14,14,14,0) 36%, rgba(14,14,14,0.7) 52%, rgba(14,14,14,0.93) 72%, rgba(14,14,14,0.97) 100%)'
           : 'radial-gradient(ellipse 38% 32% at 50% 54%, rgba(14,14,14,0.6) 0%, rgba(14,14,14,0) 100%), linear-gradient(to bottom, rgba(14,14,14,0.6) 0%, rgba(14,14,14,0) 18%, rgba(14,14,14,0) 72%, rgba(14,14,14,0.85) 100%)' }} />
+      </div>
     </>
   )
 

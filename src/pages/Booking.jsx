@@ -8,9 +8,9 @@ import { MobileTopBar, MobileTabBar } from '../components/MobileNav'
 import SiteNav from '../components/SiteNav'
 import { LINE_ID, isProdHost } from '../config'
 import { infoLinkLive } from '../content/site'
-import { TEXT_SHADOW } from '../lib/photo'
+import { TEXT_SHADOW, MOBILE_PHOTO_FRAME } from '../lib/photo'
 
-const BG = '#111'
+const BG = '#0e0e0e'
 const STYLE = '@keyframes kenBurns{0%{transform:scale(1)}100%{transform:scale(1.065) translate(0,-0.4%)}}'
   + '@keyframes bookIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}'
 
@@ -78,6 +78,7 @@ export default function Booking() {
     <main style={{ position:'fixed', inset:0, background:BG, overflow:'hidden' }}>
       <style>{STYLE}</style>
       {isMobile && <MobileTopBar />}
+      <div style={isMobile ? MOBILE_PHOTO_FRAME : { position:'absolute', inset:0 }}>
       {bg && (
         <img src={bg} alt="" onLoad={() => setImgLoaded(true)}
           style={{ position:'absolute', inset:0, width:'100%', height:'100%',
@@ -89,6 +90,7 @@ export default function Booking() {
         background: isMobile
           ? 'linear-gradient(to bottom, rgba(14,14,14,0.5) 0%, rgba(14,14,14,0) 14%, rgba(14,14,14,0) 30%, rgba(14,14,14,0.78) 50%, rgba(14,14,14,0.95) 70%, rgba(14,14,14,0.97) 100%)'
           : 'linear-gradient(to right, rgba(14,14,14,0) 8%, rgba(14,14,14,0.6) 34%, rgba(14,14,14,0.6) 66%, rgba(14,14,14,0) 92%), linear-gradient(to bottom, rgba(14,14,14,0.6) 0%, rgba(14,14,14,0) 20%, rgba(14,14,14,0) 75%, rgba(14,14,14,0.85) 100%)' }} />
+      </div>
       {!isMobile && <SiteNav />}
       <div style={{ position:'absolute', zIndex:15, left:0, right:0,
         top: isMobile ? 'var(--topbar)' : 0,

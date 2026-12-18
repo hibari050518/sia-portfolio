@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { TEXT_SHADOW } from '../lib/photo'
+import { focusMap } from '../lib/photo'
 import { Link } from 'react-router-dom'
 import { useWorks } from '../hooks/useSheets'
 import { useLang, t } from '../context/LangContext'
@@ -35,6 +35,7 @@ export default function About() {
   })
 
   const images = (works || []).filter(w => w.image_url).map(w => w.image_url)
+  const focus  = focusMap(works)
   const onScroll = (e) => setScrolled(e.currentTarget.scrollTop > 24)
 
   const intro = (
@@ -53,20 +54,28 @@ export default function About() {
   ))
 
 
+  // 理念卡片：照片在上、文字在下，作品和文字不重疊
   const card = (b, i) => {
     const img = images.length ? images[(i * 2 + 1) % images.length] : ''
     return (
       <div style={{ position:'relative', overflow:'hidden', height:'100%', boxSizing:'border-box',
-        minHeight: isMobile ? '420px' : '300px', display:'flex', flexDirection:'column', justifyContent:'flex-end',
-        padding: isMobile ? '26px 22px' : '24px 20px', border:'1px solid rgba(255,255,255,0.12)', textAlign:'center', textShadow: TEXT_SHADOW }}>
-        {img && <img src={img} alt="" style={{ position:'absolute', inset:0, width:'100%', height:'100%',
-          objectFit:'cover', filter:'brightness(0.85)' }} />}
-        <div aria-hidden="true" style={{ position:'absolute', inset:0,
-          background:'linear-gradient(to top, rgba(14,14,14,0.94) 0%, rgba(14,14,14,0.8) 42%, rgba(14,14,14,0.12) 82%, rgba(14,14,14,0) 100%)' }} />
-        <h3 style={{ position:'relative', fontWeight:400, fontSize: isMobile ? '17px' : '16px', letterSpacing: isMobile ? '2px' : '1px', color:'var(--gold)', wordBreak:'keep-all',
-          lineHeight:1.6, marginBottom:'10px' }}>{b.title}</h3>
-        <p style={{ position:'relative', fontSize:'14.5px', lineHeight:2, letterSpacing:'0.5px',
-          color:'rgba(255,255,255,0.86)', whiteSpace:'pre-line' }}>{b.text}</p>
+        display:'flex', flexDirection:'column', border:'1px solid rgba(255,255,255,0.12)', textAlign:'center',
+        background:'#111' }}>
+        {img && (
+          <div style={{ position:'relative', height: isMobile ? '210px' : '170px', flexShrink:0 }}>
+            <img src={img} alt="" style={{ width:'100%', height:'100%', objectFit:'cover',
+              objectPosition: focus[img] || 'center', filter:'brightness(0.92)', display:'block' }} />
+            <div aria-hidden="true" style={{ position:'absolute', left:0, right:0, bottom:0, height:'40%',
+              background:'linear-gradient(to bottom, rgba(17,17,17,0), #111)' }} />
+          </div>
+        )}
+        <div style={{ flex:1, display:'flex', flexDirection:'column', justifyContent:'center',
+          padding: isMobile ? '8px 22px 28px' : '8px 20px 24px' }}>
+          <h3 style={{ fontWeight:400, fontSize: isMobile ? '17px' : '16px', letterSpacing: isMobile ? '2px' : '1px', color:'var(--gold)', wordBreak:'keep-all',
+            lineHeight:1.6, marginBottom:'10px' }}>{b.title}</h3>
+          <p style={{ fontSize:'14.5px', lineHeight:2, letterSpacing:'0.5px',
+            color:'rgba(255,255,255,0.86)', whiteSpace:'pre-line' }}>{b.text}</p>
+        </div>
       </div>
     )
   }

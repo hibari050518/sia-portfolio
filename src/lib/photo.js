@@ -30,3 +30,12 @@ export function focusMap(rows) {
   })
   return map
 }
+
+// 手機版的照片只放在頂部列和底部列之間。
+// iPhone Safari 會把「整頁大小」的背景往上延伸到狀態列下方，照片如果鋪滿整頁，就會在狀態列和頂部列之間露出一條。
+// 用 fixed 定位讓照片框跟頂部列、底部列對齊同一個基準，照片就不會跑到兩條列的外面。
+export const MOBILE_PHOTO_FRAME = {
+  position: 'fixed', left: 0, right: 0,
+  top: 'var(--topbar)', bottom: 'calc(62px + env(safe-area-inset-bottom, 0px))',
+  overflow: 'hidden',
+}

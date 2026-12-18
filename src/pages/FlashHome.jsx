@@ -10,9 +10,9 @@ import { MobileTopBar, MobileTabBar } from '../components/MobileNav'
 import FlashRulesModal from '../components/FlashRulesModal'
 import NavExtras from '../components/NavExtras'
 import { usePageMeta } from '../hooks/usePageTitle'
-import { TEXT_SHADOW, focusMap } from '../lib/photo'
+import { TEXT_SHADOW, focusMap, MOBILE_PHOTO_FRAME } from '../lib/photo'
 
-const BG = '#111'
+const BG = '#0e0e0e'
 const LOGO_URL = 'https://pub-3710d2f605bf433c8902b146670ddf3d.r2.dev/Sia_logo_%E6%96%87%E5%AD%97%EF%BC%88%E7%99%BD%EF%BC%89.png'
 
 function LangSwitcher() {
@@ -148,6 +148,7 @@ export default function FlashHome() {
       onTouchStart={swipe.onTouchStart} onTouchEnd={swipe.onTouchEnd}>
       <style>{KB_STYLE}</style>
       <MobileTopBar />
+      <div style={MOBILE_PHOTO_FRAME}>
       {prevImgRef.current && (
         <img src={prevImgRef.current} alt=""
           style={{ position:'absolute', inset:0, width:'100%', height:'100%',
@@ -163,6 +164,7 @@ export default function FlashHome() {
       )}
       <div style={{ position:'absolute', inset:0, pointerEvents:'none', zIndex:5,
         background:'linear-gradient(to bottom, rgba(17,17,17,0.60) 0%, rgba(17,17,17,0) 22%, rgba(17,17,17,0) 42%, rgba(17,17,17,0.82) 72%, rgba(17,17,17,0.97) 100%)' }} />
+      </div>
       {activeIdx > 0 && (
         <div onClick={() => go(-1)}
           style={{ position:'absolute', left:0, top:'var(--topbar)', bottom:'calc(62px + env(safe-area-inset-bottom, 0px))', width:'52px', zIndex:20, cursor:'pointer' }} />
