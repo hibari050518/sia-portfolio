@@ -189,33 +189,54 @@ export function MobileTabBar() {
 }
 
 // ── 作品分頁上方的切換：作品・認領圖・計畫 ──────────
+// 一條細線上的一顆星點，標示現在在哪一頁；換頁時星點沿著細線滑過去
+let lastWorkIdx = null
+const WORK_TABS = [['/works', 'works'], ['/flash', 'flash'], ['/projects', 'projects']]
+const SWITCH_STYLE = `
+@keyframes starBreath { 0%,100% { opacity:.75; transform:translate(-50%,50%) scale(1) } 50% { opacity:1; transform:translate(-50%,50%) scale(1.35) } }
+.work-switch a:focus-visible { outline:1px solid rgba(255,255,255,.7); outline-offset:2px }
+`
+
 export function MobileWorkSwitch() {
   const { pathname } = useLocation()
   const { lang } = useLang()
-  if (!WORK_PATHS.includes(pathname)) return null
+  const idx = WORK_TABS.findIndex(([to]) => to === pathname)
+  const [pos, setPos] = useState(lastWorkIdx ?? idx)
+  useEffect(() => {
+    if (idx < 0) return
+    const r = requestAnimationFrame(() => setPos(idx))
+    lastWorkIdx = idx
+    return () => cancelAnimationFrame(r)
+  }, [idx])
+  if (idx < 0) return null
   return (
-    <nav aria-label={t('works', lang)} style={{
-      position:'fixed', top:'calc(var(--topbar) + 12px)', left:0, right:0, zIndex:150,
-      display:'flex', justifyContent:'center', pointerEvents:'none',
+    <nav aria-label={t('works', lang)} className="work-switch" style={{
+      position:'fixed', top:'var(--topbar)', left:0, right:0, zIndex:150, height:'64px',
+      display:'flex', justifyContent:'center', alignItems:'flex-start', pointerEvents:'none',
+      background:'linear-gradient(to bottom, rgba(14,14,14,0.78), rgba(14,14,14,0))',
     }}>
-      <div style={{
-        display:'flex', gap:'2px', padding:'4px', borderRadius:'999px', pointerEvents:'auto',
-        background:'rgba(14,14,14,0.62)', backdropFilter:'blur(14px)', WebkitBackdropFilter:'blur(14px)',
-        border:'0.5px solid rgba(255,255,255,0.28)', boxShadow:'0 4px 18px rgba(0,0,0,0.35)',
-      }}>
-        {[['/works', 'works'], ['/flash', 'flash'], ['/projects', 'projects']].map(([to, key]) => {
-          const active = pathname === to
+      <style>{SWITCH_STYLE}</style>
+      <div style={{ position:'relative', width:'280px', display:'flex', pointerEvents:'auto' }}>
+        {WORK_TABS.map(([to, key], i) => {
+          const active = i === idx
           return (
             <Link key={to} to={to} aria-current={active ? 'page' : undefined} style={{
-              padding:'9px 20px', borderRadius:'999px', textDecoration:'none', whiteSpace:'nowrap',
-              fontSize:'13px', letterSpacing:'2.5px',
-              background: active ? 'rgba(255,255,255,0.92)' : 'transparent',
-              color: active ? '#111' : 'rgba(255,255,255,0.82)',
-              fontWeight: active ? 500 : 400,
-              transition:'background 0.25s, color 0.25s',
+              flex:1, textAlign:'center', padding:'12px 0 20px', textDecoration:'none', whiteSpace:'nowrap',
+              letterSpacing:'3px', textShadow:'0 1px 10px rgba(0,0,0,0.7)',
+              fontSize: active ? '16px' : '14px',
+              fontFamily: active ? 'var(--serif)' : 'inherit', fontStyle: active ? 'italic' : 'normal',
+              color: active ? 'rgba(255,255,255,0.97)' : 'rgba(255,255,255,0.62)',
+              transition:'color 0.5s, font-size 0.5s',
             }}>{t(key, lang)}</Link>
           )
         })}
+        <div aria-hidden="true" style={{ position:'absolute', left:'4%', right:'4%', bottom:'9px', height:'1px',
+          background:'linear-gradient(to right, transparent, rgba(255,255,255,0.32) 18%, rgba(255,255,255,0.32) 82%, transparent)' }} />
+        <div aria-hidden="true" style={{ position:'absolute', bottom:'9px', width:'5px', height:'5px', borderRadius:'50%',
+          left: ((pos + 0.5) / WORK_TABS.length * 100) + '%',
+          background:'#fff', boxShadow:'0 0 6px 1px rgba(255,255,255,0.9), 0 0 16px 4px rgba(200,145,110,0.55)',
+          transform:'translate(-50%,50%)', transition:'left 0.8s cubic-bezier(.22,.61,.36,1)',
+          animation:'starBreath 3.2s ease-in-out infinite' }} />
       </div>
     </nav>
   )
