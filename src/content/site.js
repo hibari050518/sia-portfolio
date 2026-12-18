@@ -210,3 +210,38 @@ export const FAQ = [
   { q: '有補色嗎？', stage: '已經刺青', draft: true, blocks: [] },
   { q: '我之前有請 Sia 刺青過，這次也需要抽牌嗎？', stage: '已經刺青', draft: true, blocks: [] },
 ]
+
+// ── 計畫（有日期的事：認領圖檔期、攝影計畫、VJ 演出、策展、活動）──
+// 內容來源：Notion「網站計畫」資料庫。日期用 YYYY-MM-DD；狀態（即將舉行／進行中／已結束）依日期自動判斷
+// 以下三筆是範例草稿，只在預覽網址顯示，請在 Notion 改成真的內容
+export const PROJECTS = [
+  {
+    slug: 'tudigong-flash', title: '土地公專案認領圖', type: '認領圖檔期',
+    start: '', end: '2026-05-15', place: '', partners: '',
+    summary: '傳遞土地公守護能量的認領圖，元素包含鳥、麒麟、龍、星月花草。',
+    draft: true, cover: '', blocks: [],
+  },
+  {
+    slug: 'life-photography', title: '生命攝影計畫', type: '攝影計畫',
+    start: '', end: '', place: '[地點]', partners: 'Jimmy哥',
+    summary: '[計畫介紹]', draft: true, cover: '', blocks: [],
+  },
+  {
+    slug: 'vj-live', title: '[VJ 演出名稱]', type: 'VJ 演出',
+    start: '', end: '', place: '[地點]', partners: '',
+    summary: '[演出介紹]', draft: true, cover: '', blocks: [],
+  },
+]
+
+// 依日期判斷計畫狀態
+export function projectStatus(p, today = new Date().toISOString().slice(0, 10)) {
+  if (!p.start && !p.end) return 'planning'
+  if (p.end && p.end < today) return 'past'
+  if (p.start && p.start > today) return 'upcoming'
+  return 'ongoing'
+}
+export function projectDates(p) {
+  const f = d => d ? d.replace(/-/g, '/') : ''
+  if (p.start && p.end) return f(p.start) + ' – ' + f(p.end)
+  return f(p.start || p.end)
+}

@@ -43,16 +43,40 @@ export default function About() {
   ))
 
 
-  const beliefs = (
-    <div style={{ display:'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, minmax(0, 1fr))',
-      gap: isMobile ? '6px' : '10px 30px', margin: isMobile ? '18px 0 0' : '26px 0 0', textAlign:'center' }}>
+  const card = (b, i) => {
+    const img = images.length ? images[(i * 2 + 1) % images.length] : ''
+    return (
+      <div style={{ position:'relative', overflow:'hidden', height:'100%', boxSizing:'border-box',
+        minHeight: isMobile ? '420px' : '300px', display:'flex', flexDirection:'column', justifyContent:'flex-end',
+        padding: isMobile ? '26px 22px' : '24px 20px', border:'1px solid rgba(255,255,255,0.12)', textAlign:'center' }}>
+        {img && <img src={img} alt="" style={{ position:'absolute', inset:0, width:'100%', height:'100%',
+          objectFit:'cover', filter:'brightness(0.5)' }} />}
+        <div aria-hidden="true" style={{ position:'absolute', inset:0,
+          background:'linear-gradient(to top, rgba(17,17,17,0.94) 38%, rgba(17,17,17,0.25) 100%)' }} />
+        <h3 style={{ position:'relative', fontWeight:400, fontSize: isMobile ? '17px' : '16px', letterSpacing: isMobile ? '2px' : '1px', color:'var(--gold)', wordBreak:'keep-all',
+          lineHeight:1.6, marginBottom:'10px' }}>{b.title}</h3>
+        <p style={{ position:'relative', fontSize:'14.5px', lineHeight:2, letterSpacing:'0.5px',
+          color:'rgba(255,255,255,0.86)', whiteSpace:'pre-line' }}>{b.text}</p>
+      </div>
+    )
+  }
+  const beliefs = isMobile ? (
+    <div style={{ marginTop:'22px' }}>
+      <div className="atm-scroll" role="region" aria-label={ABOUT.beliefs.map(b => b.title).join('、')} tabIndex={0}
+        style={{ display:'flex', gap:'12px', overflowX:'auto', scrollSnapType:'x mandatory',
+          margin:'0 -32px', padding:'0 32px 4px', scrollPaddingInline:'32px' }}>
+        {ABOUT.beliefs.map((b, i) => (
+          <div key={b.title} style={{ flex:'0 0 82%', minWidth:0, scrollSnapAlign:'center' }}>{card(b, i)}</div>
+        ))}
+      </div>
+      <p aria-hidden="true" style={{ marginTop:'12px', fontSize:'12px', letterSpacing:'3px', color:'rgba(255,255,255,0.5)' }}>
+        {'← ' + t('swipeHint', lang) + ' →'}
+      </p>
+    </div>
+  ) : (
+    <div style={{ display:'grid', gridTemplateColumns:'repeat(2, minmax(0, 1fr))', gap:'14px', marginTop:'26px' }}>
       {ABOUT.beliefs.map((b, i) => (
-        <Reveal key={b.title} delay={isMobile ? 0 : i * 150} style={{ padding: isMobile ? '22px 0' : '18px 0' }}>
-          <h3 style={{ fontWeight:400, fontSize:'17px', letterSpacing:'2px', color:'var(--gold)',
-            lineHeight:1.6, marginBottom:'10px' }}>{b.title}</h3>
-          <p style={{ fontSize:'15px', lineHeight:2.1, letterSpacing:'0.5px', color:'rgba(255,255,255,0.8)',
-            whiteSpace:'pre-line' }}>{b.text}</p>
-        </Reveal>
+        <Reveal key={b.title} delay={i * 150} style={{ height:'100%' }}>{card(b, i)}</Reveal>
       ))}
     </div>
   )

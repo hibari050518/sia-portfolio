@@ -1,3 +1,4 @@
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useLang, t } from '../context/LangContext'
 
@@ -8,43 +9,112 @@ const WARM     = '#c8916e'
 const DIM      = 'rgba(255,255,255,0.32)'
 const ACTIVE   = 'rgba(255,255,255,0.88)'
 
-// ── 頂部 bar：Logo + 語系切換 ─────────────────────
-export function MobileTopBar() {
-  const { lang, setLang } = useLang()
+// ── 頂部 bar：Logo + 語系切換 + 選單 ───────────────
+const MENU_MAIN = [
+  ['/works', 'works'], ['/flash', 'flash'], ['/projects', 'projects'], ['/journal', 'journal'],
+  ['/about', 'about'], ['/faq', 'faq'], ['/booking', 'booking'],
+]
+const MENU_INFO = [
+  ['/info/booking-notes', 'bookingNotes'], ['/info/privacy', 'privacy'],
+  ['/info/ai-statement', 'aiStatement'], ['/info/accessibility', 'a11y'],
+]
 
+function MobileMenu({ onClose }) {
+  const { lang } = useLang()
+  const { pathname } = useLocation()
+  const closeRef = useRef(null)
+  useEffect(() => {
+    closeRef.current?.focus()
+    const onKey = (e) => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
   return (
-    <div style={{
-      position: 'fixed', top: 0, left: 0, right: 0,
-      height: '52px',
-      background: 'rgba(14,14,14,0.96)',
-      borderBottom: '0.5px solid rgba(255,255,255,0.07)',
-      display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-      padding: '0 18px',
-      zIndex: 200,
+    <div id="mobile-menu" role="dialog" aria-modal="true" aria-label={t('menu', lang)} style={{
+      position:'fixed', inset:0, zIndex:400, background:'rgba(14,14,14,0.97)',
+      display:'flex', flexDirection:'column', overflowY:'auto',
+      padding:'0 28px calc(36px + env(safe-area-inset-bottom, 0px))',
     }}>
-      <Link to="/" style={{ display:'flex', alignItems:'center', textDecoration:'none' }}>
-        <span style={{
-          fontSize: '13px', letterSpacing: '4px',
-          color: 'rgba(255,255,255,0.88)', fontFamily: 'var(--serif)',
-          fontWeight: 300,
-        }}>SIA TATTOOIST</span>
-      </Link>
-
-      <div style={{ display:'flex', gap:'14px', alignItems:'center' }}>
-        {[['zh','中'],['en','EN'],['ko','한']].map(([l, label]) => (
-          <span
-            key={l}
-            onClick={() => setLang(l)}
-            style={{
-              fontSize: '11px', letterSpacing: '1.5px', cursor: 'pointer',
-              color: lang === l ? 'rgba(255,255,255,0.92)' : 'rgba(255,255,255,0.30)',
-              transition: 'color 0.2s',
-              padding: '6px 2px',  // 加大點擊區域
-            }}
-          >{label}</span>
+      <div style={{ height:'52px', flex:'none', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
+        <span style={{ fontSize:'13px', letterSpacing:'4px', color:'rgba(255,255,255,0.88)', fontFamily:'var(--serif)' }}>SIA TATTOOIST</span>
+        <button ref={closeRef} type="button" onClick={onClose} aria-label={t('close', lang)}
+          style={{ width:'44px', height:'44px', marginRight:'-10px', display:'flex', alignItems:'center', justifyContent:'center',
+            fontSize:'26px', lineHeight:1, color:'rgba(255,255,255,0.85)', cursor:'pointer' }}>×</button>
+      </div>
+      <nav aria-label="Main" style={{ marginTop:'26px', display:'flex', flexDirection:'column' }}>
+        {MENU_MAIN.map(([to, key]) => {
+          const active = pathname === to || pathname.startsWith(to + '/')
+          return (
+            <Link key={to} to={to} onClick={onClose} aria-current={active ? 'page' : undefined}
+              style={{ padding:'11px 0', fontFamily:'var(--serif)', fontStyle:'italic', fontWeight:300,
+                fontSize:'27px', lineHeight:1.4, textDecoration:'none',
+                color: key === 'booking' ? WARM : active ? '#fff' : 'rgba(255,255,255,0.78)' }}>
+              {t(key, lang)}
+            </Link>
+          )
+        })}
+      </nav>
+      <div style={{ marginTop:'30px', paddingTop:'20px', borderTop:'1px solid rgba(255,255,255,0.12)',
+        display:'flex', flexWrap:'wrap', gap:'0 22px' }}>
+        {MENU_INFO.map(([to, key]) => (
+          <Link key={to} to={to} onClick={onClose} style={{ padding:'10px 0', fontSize:'13px', letterSpacing:'1.5px',
+            color:'rgba(255,255,255,0.66)', textDecoration:'none' }}>{t(key, lang)}</Link>
         ))}
       </div>
     </div>
+  )
+}
+
+export function MobileTopBar() {
+  const { lang, setLang } = useLang()
+  const [open, setOpen] = useState(false)
+  const btnRef = useRef(null)
+  const close = useCallback(() => { setOpen(false); setTimeout(() => btnRef.current?.focus(), 0) }, [])
+
+  return (
+    <>
+      <div style={{
+        position: 'fixed', top: 0, left: 0, right: 0,
+        height: '52px',
+        background: 'rgba(14,14,14,0.96)',
+        borderBottom: '0.5px solid rgba(255,255,255,0.07)',
+        display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+        padding: '0 8px 0 18px',
+        zIndex: 200,
+      }}>
+        <Link to="/" style={{ display:'flex', alignItems:'center', textDecoration:'none' }}>
+          <span style={{
+            fontSize: '13px', letterSpacing: '4px',
+            color: 'rgba(255,255,255,0.88)', fontFamily: 'var(--serif)',
+            fontWeight: 300,
+          }}>SIA TATTOOIST</span>
+        </Link>
+
+        <div style={{ display:'flex', gap:'4px', alignItems:'center' }}>
+          {[['zh','中','中文'],['en','EN','English'],['ko','한','한국어']].map(([l, label, full]) => (
+            <button
+              key={l} type="button" onClick={() => setLang(l)}
+              aria-label={full} aria-pressed={lang === l}
+              style={{
+                fontSize: '11px', letterSpacing: '1.5px', cursor: 'pointer',
+                color: lang === l ? 'rgba(255,255,255,0.92)' : 'rgba(255,255,255,0.45)',
+                transition: 'color 0.2s',
+                padding: '6px 6px', minWidth: '32px', minHeight: '40px',
+              }}
+            >{label}</button>
+          ))}
+          <button ref={btnRef} type="button" onClick={() => setOpen(true)}
+            aria-label={t('menu', lang)} aria-expanded={open} aria-controls="mobile-menu"
+            style={{ width:'44px', height:'44px', display:'flex', flexDirection:'column', alignItems:'center',
+              justifyContent:'center', gap:'5px', cursor:'pointer', marginLeft:'2px' }}>
+            <span aria-hidden="true" style={{ width:'18px', height:'1px', background:'rgba(255,255,255,0.85)' }} />
+            <span aria-hidden="true" style={{ width:'18px', height:'1px', background:'rgba(255,255,255,0.85)' }} />
+            <span aria-hidden="true" style={{ width:'18px', height:'1px', background:'rgba(255,255,255,0.85)' }} />
+          </button>
+        </div>
+      </div>
+      {open && <MobileMenu onClose={close} />}
+    </>
   )
 }
 

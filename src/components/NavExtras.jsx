@@ -22,8 +22,10 @@ export default function NavExtras() {
   const { lang } = useLang()
   return (
     <>
-      <ExtraLink to="/about"   label={t('about', lang)}   active={pathname.startsWith('/about')} />
+      <ExtraLink to="/projects" label={t('projects', lang)} active={pathname.startsWith('/projects')} />
       <ExtraLink to="/journal" label={t('journal', lang)} active={pathname.startsWith('/journal')} />
+      <ExtraLink to="/about"   label={t('about', lang)}   active={pathname.startsWith('/about')} />
+      <ExtraLink to="/faq"     label={t('faq', lang)}     active={pathname.startsWith('/faq')} />
       <Link to="/booking" aria-current={pathname.startsWith('/booking') ? 'page' : undefined}
         style={{ fontSize:'12px', letterSpacing:'2px', color:'var(--warm)', textDecoration:'none' }}>
         {t('booking', lang)}

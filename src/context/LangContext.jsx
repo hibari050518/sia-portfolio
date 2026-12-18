@@ -93,6 +93,20 @@ const UI = {
   draftLabel:   { zh:'草稿', en:'Draft', ko:'초안' },
   draftAnswer:  { zh:'這一題還在撰寫中。', en:'This answer is being written.', ko:'답변을 준비 중입니다.' },
   footerNav:    { zh:'頁尾連結', en:'Footer', ko:'바닥글' },
+  projects:     { zh:'計畫', en:'Projects', ko:'프로젝트' },
+  viewProject:  { zh:'查看計畫', en:'View project', ko:'프로젝트 보기' },
+  st_upcoming:  { zh:'即將舉行', en:'Upcoming', ko:'예정' },
+  st_ongoing:   { zh:'進行中', en:'Ongoing', ko:'진행 중' },
+  st_past:      { zh:'已結束', en:'Past', ko:'종료' },
+  st_planning:  { zh:'籌備中', en:'In planning', ko:'준비 중' },
+  dateLabel:    { zh:'日期', en:'Date', ko:'날짜' },
+  placeLabel:   { zh:'地點', en:'Place', ko:'장소' },
+  partnersLabel:{ zh:'合作', en:'With', ko:'함께' },
+  noProjects:   { zh:'目前沒有公開的計畫。', en:'No projects to show yet.', ko:'공개된 프로젝트가 없습니다.' },
+  seeFlash:     { zh:'看認領圖', en:'See flash designs', ko:'플래시 보기' },
+  menu:         { zh:'選單', en:'Menu', ko:'메뉴' },
+  close:        { zh:'關閉', en:'Close', ko:'닫기' },
+  swipeHint:    { zh:'左右滑動', en:'Swipe', ko:'옆으로 넘기기' },
 }
 
 export function formatSize(value, lang) {
