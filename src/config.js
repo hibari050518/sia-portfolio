@@ -21,3 +21,5 @@ export const INSTAGRAM_URL = 'https://www.instagram.com/sia.soul.tat'
 
 // 正式站的網域：在這些網址上，草稿內容一律不顯示（預覽網址才看得到）
 export const PROD_HOSTS = ['portfolio.sia-tattooist.tw', 'sia-tattooist.tw', 'www.sia-tattooist.tw', 'sia-portfolio-five.vercel.app']
+// 正式站只顯示已公開的內容；預覽網址會連草稿一起顯示
+export const isProdHost = () => typeof window !== 'undefined' && PROD_HOSTS.includes(window.location.hostname)

@@ -6,7 +6,8 @@ import { useIsMobile } from '../hooks/useIsMobile'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { MobileTopBar, MobileTabBar } from '../components/MobileNav'
 import SiteNav from '../components/SiteNav'
-import { LINE_ID } from '../config'
+import { LINE_ID, isProdHost } from '../config'
+import { infoLinkLive } from '../content/site'
 
 const BG = '#111'
 const STYLE = '@keyframes kenBurns{0%{transform:scale(1)}100%{transform:scale(1.065) translate(0,-0.4%)}}'
@@ -64,8 +65,8 @@ export default function Booking() {
         {t('customCta', lang) + ' →'}
       </a>
       <div style={{ display:'flex', gap:'22px', marginTop: isMobile ? '2px' : '10px', ...rise(1.1) }}>
-        <Link to="/info/booking-notes" style={{ fontSize:'12px', letterSpacing:'2px',
-          color:'rgba(255,255,255,0.6)', padding:'10px 0' }}>{t('bookingNotes', lang)}</Link>
+        {infoLinkLive('booking-notes', isProdHost()) && <Link to="/info/booking-notes" style={{ fontSize:'12px', letterSpacing:'2px',
+          color:'rgba(255,255,255,0.6)', padding:'10px 0' }}>{t('bookingNotes', lang)}</Link>}
         <Link to="/faq" style={{ fontSize:'12px', letterSpacing:'2px',
           color:'rgba(255,255,255,0.6)', padding:'10px 0' }}>{t('faq', lang)}</Link>
       </div>

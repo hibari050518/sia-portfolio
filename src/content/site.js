@@ -245,3 +245,6 @@ export function projectDates(p) {
   if (p.start && p.end) return f(p.start) + ' – ' + f(p.end)
   return f(p.start || p.end)
 }
+
+// 說明頁連結：正式站只連到已公開的頁面，避免點進去只看到「撰寫中」
+export const infoLinkLive = (slug, isProd) => !isProd || !INFO_PAGES.find(p => p.slug === slug)?.draft

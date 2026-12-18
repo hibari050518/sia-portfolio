@@ -6,7 +6,7 @@ import AtmosPage from '../components/AtmosPage'
 import SiteFooter from '../components/SiteFooter'
 import { Reveal, TagChip, ContentBlocks } from '../components/Atmosphere'
 import { FAQ, FAQ_STAGES } from '../content/site'
-import { PROD_HOSTS } from '../config'
+import { PROD_HOSTS, LINE_ID } from '../config'
 
 function Item({ item, id, lang }) {
   const [open, setOpen] = useState(false)
@@ -79,12 +79,21 @@ export default function Faq() {
       </Reveal>
       <Reveal delay={650} aria-hidden="true" style={{ width:'1px', height:'56px', margin:'30px auto 26px',
         background:'linear-gradient(to bottom, rgba(255,255,255,0.4), transparent)' }} />
-      <Reveal delay={800} role="group" aria-label={t('filterTags', lang)}
+      {list.length > 0 && <Reveal delay={800} role="group" aria-label={t('filterTags', lang)}
         style={{ display:'flex', flexWrap:'wrap', justifyContent:'center', gap:'10px', marginBottom:'34px' }}>
         <TagChip label={t('allTags', lang)} active={!active} onClick={() => pick('')} />
         {stages.map(s => <TagChip key={s} label={s} active={active === s} onClick={() => pick(s)} />)}
-      </Reveal>
+      </Reveal>}
 
+      {list.length === 0 && (
+        <Reveal delay={800} style={{ textAlign:'center', marginBottom:'40px' }}>
+          <p style={{ fontSize:'15px', lineHeight:2, color:'rgba(255,255,255,0.75)', marginBottom:'22px' }}>{t('faqEmpty', lang)}</p>
+          <a href={`https://line.me/R/ti/p/${LINE_ID}`} target="_blank" rel="noopener noreferrer" style={{
+            display:'inline-block', padding:'13px 26px', border:'1px solid rgba(255,255,255,0.35)',
+            fontSize:'13px', letterSpacing:'3px', color:'rgba(255,255,255,0.9)', textDecoration:'none' }}>
+            LINE {LINE_ID} →</a>
+        </Reveal>
+      )}
       {shown.map((s, gi) => (
         <Reveal key={active + s} delay={900 + gi * 150} as="section" style={{ marginTop: gi ? '46px' : 0 }}>
           <h2 style={{ fontSize:'13px', fontWeight:400, letterSpacing:'4px', color:'var(--gold)', marginBottom:'8px' }}>{s}</h2>

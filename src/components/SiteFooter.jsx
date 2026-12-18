@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useLang, t } from '../context/LangContext'
-import { LINE_ID, INSTAGRAM_URL } from '../config'
-import { FOOTER, tx } from '../content/site'
+import { LINE_ID, INSTAGRAM_URL, isProdHost } from '../config'
+import { FOOTER, tx, infoLinkLive } from '../content/site'
 
 const link = { padding:'10px 0', fontSize:'13px', letterSpacing:'1.5px', color:'rgba(255,255,255,0.7)', textDecoration:'none' }
 
@@ -19,11 +19,11 @@ export default function SiteFooter() {
         {t('serviceCities', lang) + '：' + FOOTER.cities.join('・')}
       </p>
       <nav aria-label={t('footerNav', lang)} style={{ display:'flex', flexWrap:'wrap', justifyContent:'center', gap:'0 22px' }}>
-        <Link to="/info/booking-notes" style={link}>{t('bookingNotes', lang)}</Link>
+        {infoLinkLive('booking-notes', isProdHost()) && <Link to="/info/booking-notes" style={link}>{t('bookingNotes', lang)}</Link>}
         <Link to="/faq" style={link}>{t('faq', lang)}</Link>
-        <Link to="/info/privacy" style={link}>{t('privacy', lang)}</Link>
-        <Link to="/info/ai-statement" style={link}>{t('aiStatement', lang)}</Link>
-        <Link to="/info/accessibility" style={link}>{t('a11y', lang)}</Link>
+        {infoLinkLive('privacy', isProdHost()) && <Link to="/info/privacy" style={link}>{t('privacy', lang)}</Link>}
+        {infoLinkLive('ai-statement', isProdHost()) && <Link to="/info/ai-statement" style={link}>{t('aiStatement', lang)}</Link>}
+        {infoLinkLive('accessibility', isProdHost()) && <Link to="/info/accessibility" style={link}>{t('a11y', lang)}</Link>}
       </nav>
       <div style={{ display:'flex', flexWrap:'wrap', justifyContent:'center', gap:'0 22px' }}>
         <a href={'https://line.me/R/ti/p/' + encodeURIComponent(LINE_ID)} target="_blank" rel="noopener noreferrer"

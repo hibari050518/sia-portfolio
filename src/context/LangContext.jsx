@@ -79,6 +79,7 @@ const UI = {
   bookingNotes: { zh:'預約須知', en:'Before you book', ko:'예약 전 안내' },
   faq:          { zh:'常見問題', en:'FAQ',          ko:'자주 묻는 질문' },
   drafting:     { zh:'這一頁還在撰寫中。', en:'This page is being written.', ko:'이 페이지는 준비 중입니다.' },
+  faqEmpty:     { zh:'常見問題整理中。想先問什麼，歡迎 LINE 私訊。', en:'The FAQ is being written. Feel free to ask on LINE in the meantime.', ko:'자주 묻는 질문을 준비 중입니다. 궁금한 점은 LINE으로 문의해 주세요.' },
   notFound:     { zh:'找不到這一頁', en:'Page not found', ko:'페이지를 찾을 수 없습니다' },
   allTags:      { zh:'全部', en:'All', ko:'전체' },
   filterTags:   { zh:'依標籤篩選', en:'Filter by tag', ko:'태그로 보기' },
