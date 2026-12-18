@@ -93,3 +93,19 @@ body::after {
   }
   button { min-height: 44px; min-width: 44px; }
 }
+
+/* -- 無障礙：鍵盤焦點看得見（滑鼠點擊不會出現） -- */
+:focus-visible {
+  outline: 1px solid var(--ocean);
+  outline-offset: 4px;
+}
+
+/* -- 無障礙：使用者設定「減少動態效果」時，停用動畫與轉場 -- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

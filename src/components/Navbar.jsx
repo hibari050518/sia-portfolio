@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { WIX_URL } from '../config'
+import NavExtras from './NavExtras'
 
 function NavLink({ to, zh, en, active }) {
   const [hov, setHov] = useState(false)
@@ -32,10 +33,7 @@ export default function Navbar() {
       <div style={{ display:'flex', gap:'36px', alignItems:'center' }}>
         <NavLink to="/works"  zh="作品"  en="Works" active={pathname.startsWith('/works')} />
         <NavLink to="/flash"  zh="認領圖" en="Flash" active={pathname.startsWith('/flash')} />
-        <a href={WIX_URL} target="_blank" rel="noreferrer"
-          style={{ fontSize:'12px', letterSpacing:'2px', color:'var(--warm)' }}>
-          Appointments ↗
-        </a>
+        <NavExtras />
       </div>
     </nav>
   )

@@ -7,6 +7,7 @@ import { useIsMobile } from '../hooks/useIsMobile'
 import { useTouchSwipe } from '../hooks/useTouchSwipe'
 import { MobileTopBar, MobileTabBar } from '../components/MobileNav'
 import FlashRulesModal from '../components/FlashRulesModal'
+import NavExtras from '../components/NavExtras'
 
 const BG    = '#111'
 const PANEL = '#161616'
@@ -485,10 +486,7 @@ export default function FlashDetail() {
         <div style={{ display:'flex', gap:'36px', alignItems:'center' }}>
           <NavLink to="/works" label={t('works',lang)} />
           <NavLink to="/flash" label={t('flash',lang)} />
-          <a href={WIX_URL} target="_blank" rel="noreferrer"
-            style={{ fontSize:'12px', letterSpacing:'2px', color:'var(--warm)', textDecoration:'none' }}>
-            {t('appointments',lang)}
-          </a>
+          <NavExtras />
           <LangSwitcher />
         </div>
       </nav>

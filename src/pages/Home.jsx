@@ -5,6 +5,7 @@ import { WIX_URL } from '../config'
 import { useLang, t } from '../context/LangContext'
 import { useIsMobile } from '../hooks/useIsMobile'
 import OpeningAnimation from '../components/OpeningAnimation'
+import NavExtras from '../components/NavExtras'
 
 function LangSwitcher() {
   const { lang, setLang } = useLang()
@@ -614,12 +615,7 @@ export default function Home() {
           <div style={{ display:'flex', gap:'36px', alignItems:'center' }}>
             <NavLink to="/works" label={t('works',lang)} />
             <NavLink to="/flash" label={t('flash',lang)} />
-            <a href={WIX_URL} target="_blank" rel="noreferrer" style={{
-              fontSize:'12px', letterSpacing:'2px',
-              color:'var(--warm)', textDecoration:'none',
-            }}>
-              {t('appointments',lang)}
-            </a>
+            <NavExtras />
             <LangSwitcher />
           </div>
         </nav>

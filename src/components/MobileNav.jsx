@@ -1,6 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
 import { useLang, t } from '../context/LangContext'
-import { WIX_URL } from '../config'
 
 const LOGO_URL =
   'https://pub-3710d2f605bf433c8902b146670ddf3d.r2.dev/Sia_logo_%E6%96%87%E5%AD%97%EF%BC%88%E7%99%BD%EF%BC%89.png'
@@ -55,6 +54,9 @@ export function MobileTabBar() {
   const { lang } = useLang()
   const isWorks = pathname.startsWith('/works')
   const isFlash = pathname.startsWith('/flash')
+  const isAbout = pathname.startsWith('/about')
+  const isJournal = pathname.startsWith('/journal') || pathname.startsWith('/info')
+  const isBooking = pathname.startsWith('/booking')
 
   const tabStyle = (active) => ({
     flex: 1,
@@ -106,15 +108,31 @@ export function MobileTabBar() {
         )}
       </Link>
 
-      <a href={WIX_URL} target="_blank" rel="noreferrer" style={tabStyle(false)}>
+      <Link to="/about" style={tabStyle(isAbout)}>
+        <span style={labelStyle(isAbout)}>{t('about', lang)}</span>
+        {isAbout && (
+          <div style={{ width:'3px', height:'3px', borderRadius:'50%',
+            background:'rgba(255,255,255,0.55)', position:'absolute',
+            bottom:'calc(env(safe-area-inset-bottom, 0px) + 8px)' }} />
+        )}
+      </Link>
+
+      <Link to="/journal" style={tabStyle(isJournal)}>
+        <span style={labelStyle(isJournal)}>{t('journal', lang)}</span>
+        {isJournal && (
+          <div style={{ width:'3px', height:'3px', borderRadius:'50%',
+            background:'rgba(255,255,255,0.55)', position:'absolute',
+            bottom:'calc(env(safe-area-inset-bottom, 0px) + 8px)' }} />
+        )}
+      </Link>
+
+      <Link to="/booking" style={tabStyle(isBooking)}>
         <span style={{
-          fontSize: lang === 'zh' ? '9px' : '10px',
-          letterSpacing: lang === 'zh' ? '1.5px' : '2.5px',
-          textTransform:'uppercase',
-          color: WARM, fontFamily:'inherit',
-          whiteSpace:'nowrap',
-        }}>{t('bookingTab', lang)}</span>
-      </a>
+          fontSize:'10px', letterSpacing:'2.5px', textTransform:'uppercase',
+          color: WARM, fontFamily: isBooking ? 'var(--serif)' : 'inherit',
+          fontStyle: isBooking ? 'italic' : 'normal', whiteSpace:'nowrap',
+        }}>{t('booking', lang)}</span>
+      </Link>
     </div>
   )
 }

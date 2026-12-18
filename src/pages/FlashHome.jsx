@@ -8,6 +8,7 @@ import { useIsMobile } from '../hooks/useIsMobile'
 import { useTouchSwipe } from '../hooks/useTouchSwipe'
 import { MobileTopBar, MobileTabBar } from '../components/MobileNav'
 import FlashRulesModal from '../components/FlashRulesModal'
+import NavExtras from '../components/NavExtras'
 
 const BG = '#111'
 const LOGO_URL = 'https://pub-3710d2f605bf433c8902b146670ddf3d.r2.dev/Sia_logo_%E6%96%87%E5%AD%97%EF%BC%88%E7%99%BD%EF%BC%89.png'
@@ -290,10 +291,7 @@ export default function FlashHome() {
         <div style={{ display:'flex', gap:'36px', alignItems:'center' }}>
           <NavLink to="/works" label={t('works',lang)} />
           <NavLink to="/flash" label={t('flash',lang)} />
-          <a href={WIX_URL} target="_blank" rel="noreferrer"
-            style={{ fontSize:'12px', letterSpacing:'2px', color:'var(--warm)', textDecoration:'none' }}>
-            {t('appointments',lang)}
-          </a>
+          <NavExtras />
           <LangSwitcher />
         </div>
       </nav>
