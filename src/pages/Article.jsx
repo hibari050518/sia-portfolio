@@ -58,9 +58,9 @@ export default function Article({ kind = 'journal' }) {
   return (
     <AtmosPage progress>
       <Reveal delay={100}>
-        <Link to="/journal" style={{ display:'inline-block', fontSize:'12px', letterSpacing:'3px',
+        <Link to={kind === 'info' ? '/booking' : '/journal'} style={{ display:'inline-block', fontSize:'12px', letterSpacing:'3px',
           textTransform:'uppercase', color:'rgba(255,255,255,0.6)', padding:'10px 0', marginBottom:'26px' }}>
-          {'← ' + t('journal', lang)}
+          {'← ' + t(kind === 'info' ? 'booking' : 'journal', lang)}
         </Link>
       </Reveal>
       <article>

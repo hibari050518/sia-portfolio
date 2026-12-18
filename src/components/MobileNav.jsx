@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useLang, t } from '../context/LangContext'
+import { SERVICES, infoLinkLive } from '../content/site'
+import { isProdHost } from '../config'
 
 const LOGO_URL =
   'https://pub-3710d2f605bf433c8902b146670ddf3d.r2.dev/Sia_logo_%E6%96%87%E5%AD%97%EF%BC%88%E7%99%BD%EF%BC%89.png'
@@ -14,10 +16,13 @@ const MENU_MAIN = [
   ['/works', 'works'], ['/flash', 'flash'], ['/projects', 'projects'], ['/journal', 'journal'],
   ['/about', 'about'], ['/faq', 'faq'], ['/booking', 'booking'],
 ]
-const MENU_INFO = [
-  ['/info/booking-notes', 'bookingNotes'], ['/info/privacy', 'privacy'],
+const MENU_INFO_ALL = [
+  ['/services', 'services'], ['/info/booking-notes', 'bookingNotes'], ['/info/privacy', 'privacy'],
   ['/info/ai-statement', 'aiStatement'], ['/info/accessibility', 'a11y'],
 ]
+// 正式站只列出已公開的頁面
+const MENU_INFO = MENU_INFO_ALL.filter(([to]) => to === '/services'
+  ? !!SERVICES : infoLinkLive(to.replace('/info/', ''), isProdHost()))
 
 function MobileMenu({ onClose }) {
   const { lang } = useLang()
@@ -129,11 +134,11 @@ export function MobileTabBar() {
   const { lang } = useLang()
   const tabs = [
     { to: '/works',   key: 'works',   active: WORK_PATHS.some(p => pathname.startsWith(p)) },
-    { to: '/journal', key: 'journal', active: pathname.startsWith('/journal') || pathname.startsWith('/info') },
+    { to: '/journal', key: 'journal', active: pathname.startsWith('/journal') },
     { to: '/about',   key: 'about',   active: pathname.startsWith('/about') },
     { to: '/faq',     key: 'faq',     active: pathname.startsWith('/faq') },
   ]
-  const isBooking = pathname.startsWith('/booking')
+  const isBooking = ['/booking', '/info', '/services'].some(x => pathname.startsWith(x))
 
   const tabStyle = {
     flex: 1,

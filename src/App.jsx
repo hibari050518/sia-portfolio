@@ -8,6 +8,7 @@ import FlashHome from './pages/FlashHome'
 import FlashSeries from './pages/FlashSeries'
 import FlashDetail from './pages/FlashDetail'
 import LoadingPage from './pages/LoadingPage'
+import Services from './pages/Services'
 import About from './pages/About'
 import Booking from './pages/Booking'
 import Journal from './pages/Journal'
@@ -23,7 +24,7 @@ function Layout() {
   const isHome = pathname === '/'
   return (
     <>
-      {!isHome && pathname !== '/works' && pathname !== '/flash' && pathname !== '/loading' && !/^\/works\//.test(pathname) && !/^\/flash\//.test(pathname) && !/^\/(about|booking|journal|info|faq|projects)(\/|$)/.test(pathname) && <Navbar />}
+      {!isHome && pathname !== '/works' && pathname !== '/flash' && pathname !== '/loading' && !/^\/works\//.test(pathname) && !/^\/flash\//.test(pathname) && !/^\/(about|booking|journal|info|faq|projects|services)(\/|$)/.test(pathname) && <Navbar />}
       <Routes>
         <Route path="/"                    element={<Home />} />
         <Route path="/works"               element={<WorksHome />} />
@@ -33,6 +34,7 @@ function Layout() {
         <Route path="/flash/:series"       element={<FlashSeries />} />
         <Route path="/flash/:series/:id"   element={<FlashDetail />} />
         <Route path="/loading"             element={<LoadingPage />} />
+        <Route path="/services"            element={<Services />} />
         <Route path="/about"               element={<About />} />
         <Route path="/booking"             element={<Booking />} />
         <Route path="/journal"             element={<Journal />} />

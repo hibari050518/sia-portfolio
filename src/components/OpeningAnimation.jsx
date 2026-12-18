@@ -118,7 +118,8 @@ const SVG_INNER = `
 <circle class="nib n-t"  r="3.0" cx="50"  cy="320" fill="var(--ink)" filter="url(#oa-meteor-glow)"/>
 `
 
-export default function OpeningAnimation({ style, className }) {
+// speed：書寫速度，數字越大越快（原本 1.35）
+export default function OpeningAnimation({ style, className, speed = 1.35 }) {
   const wrapRef = useRef(null)
 
   useEffect(() => {
@@ -127,7 +128,7 @@ export default function OpeningAnimation({ style, className }) {
     const svg = wrap.querySelector('svg')
     if (!svg) return
 
-    const STATE = { speed: 1.35, silk: 135, orn: 52, ink: '#f5f0ea' }
+    const STATE = { speed, silk: 135, orn: 52, ink: '#f5f0ea' }
     const spread_val = 0.50
     const T = {
       s:    { dur: 0.95, delay: 0.30 },

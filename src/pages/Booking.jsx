@@ -7,7 +7,7 @@ import { usePageTitle } from '../hooks/usePageTitle'
 import { MobileTopBar, MobileTabBar } from '../components/MobileNav'
 import SiteNav from '../components/SiteNav'
 import { LINE_ID, isProdHost } from '../config'
-import { infoLinkLive } from '../content/site'
+import { infoLinkLive, SERVICES } from '../content/site'
 import { TEXT_SHADOW, MOBILE_PHOTO_FRAME } from '../lib/photo'
 
 const BG = '#0e0e0e'
@@ -68,6 +68,8 @@ export default function Booking() {
       <div style={{ display:'flex', gap:'22px', marginTop: isMobile ? '2px' : '10px', ...rise(1.1) }}>
         {infoLinkLive('booking-notes', isProdHost()) && <Link to="/info/booking-notes" style={{ fontSize:'12px', letterSpacing:'2px',
           color:'rgba(255,255,255,0.6)', padding:'10px 0' }}>{t('bookingNotes', lang)}</Link>}
+        {SERVICES && <Link to="/services" style={{ fontSize:'12px', letterSpacing:'2px',
+          color:'rgba(255,255,255,0.6)', padding:'10px 0' }}>{t('services', lang)}</Link>}
         <Link to="/faq" style={{ fontSize:'12px', letterSpacing:'2px',
           color:'rgba(255,255,255,0.6)', padding:'10px 0' }}>{t('faq', lang)}</Link>
       </div>

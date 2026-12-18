@@ -187,6 +187,9 @@ export const FAQ = [...DRAFTS.faq]
 // 以下三筆是範例草稿，只在預覽網址顯示，請在 Notion 改成真的內容
 export const PROJECTS = [...DRAFTS.projects]
 
+// 服務與流程（Wix 原文，目前是草稿：正式站沒有這份資料時，頁面會轉到預約頁）
+export const SERVICES = DRAFTS.services || null
+
 // 依日期判斷計畫狀態
 export function projectStatus(p, today = new Date().toISOString().slice(0, 10)) {
   if (!p.start && !p.end) return 'planning'

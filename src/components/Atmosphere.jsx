@@ -285,6 +285,18 @@ export function ContentBlocks({ blocks, lang, compact }) {
           color:'rgba(255,255,255,0.55)' }}>{b.en}</p>}
       </Reveal>
     )
+    if (b.t === 'ul') return (
+      <Reveal key={i} as="ul" style={{ listStyle:'none', padding:0, margin: compact ? '0 0 22px' : '0 0 26px' }}>
+        {b.items.map((it, k) => (
+          <li key={k} style={{ position:'relative', paddingLeft:'18px', fontSize: body, lineHeight:2,
+            letterSpacing:'0.5px', color:'rgba(255,255,255,0.8)', marginBottom:'8px' }}>
+            <span aria-hidden="true" style={{ position:'absolute', left:'2px', top:'0.85em', width:'4px', height:'4px',
+              borderRadius:'50%', background:'rgba(255,255,255,0.55)' }} />
+            {tx(it, lang)}
+          </li>
+        ))}
+      </Reveal>
+    )
     if (b.t === 'link') return (
       <Reveal key={i} style={{ marginTop:'28px' }}>
         <Link to={b.to} style={{ display:'inline-block', padding:'14px 40px',
