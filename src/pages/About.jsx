@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { TEXT_SHADOW } from '../lib/photo'
 import { Link } from 'react-router-dom'
 import { useWorks } from '../hooks/useSheets'
 import { useLang, t } from '../context/LangContext'
@@ -48,11 +49,11 @@ export default function About() {
     return (
       <div style={{ position:'relative', overflow:'hidden', height:'100%', boxSizing:'border-box',
         minHeight: isMobile ? '420px' : '300px', display:'flex', flexDirection:'column', justifyContent:'flex-end',
-        padding: isMobile ? '26px 22px' : '24px 20px', border:'1px solid rgba(255,255,255,0.12)', textAlign:'center' }}>
+        padding: isMobile ? '26px 22px' : '24px 20px', border:'1px solid rgba(255,255,255,0.12)', textAlign:'center', textShadow: TEXT_SHADOW }}>
         {img && <img src={img} alt="" style={{ position:'absolute', inset:0, width:'100%', height:'100%',
-          objectFit:'cover', filter:'brightness(0.5)' }} />}
+          objectFit:'cover', filter:'brightness(0.85)' }} />}
         <div aria-hidden="true" style={{ position:'absolute', inset:0,
-          background:'linear-gradient(to top, rgba(17,17,17,0.94) 38%, rgba(17,17,17,0.25) 100%)' }} />
+          background:'linear-gradient(to top, rgba(14,14,14,0.94) 0%, rgba(14,14,14,0.8) 42%, rgba(14,14,14,0.12) 82%, rgba(14,14,14,0) 100%)' }} />
         <h3 style={{ position:'relative', fontWeight:400, fontSize: isMobile ? '17px' : '16px', letterSpacing: isMobile ? '2px' : '1px', color:'var(--gold)', wordBreak:'keep-all',
           lineHeight:1.6, marginBottom:'10px' }}>{b.title}</h3>
         <p style={{ position:'relative', fontSize:'14.5px', lineHeight:2, letterSpacing:'0.5px',

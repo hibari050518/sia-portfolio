@@ -9,6 +9,7 @@ import { MobileTopBar, MobileTabBar } from '../components/MobileNav'
 import SiteNav from '../components/SiteNav'
 import { PROJECTS, projectStatus, projectDates } from '../content/site'
 import { PROD_HOSTS } from '../config'
+import { TEXT_SHADOW, focusMap } from '../lib/photo'
 
 const BG = '#111'
 const STYLE = '@keyframes kenBurns{0%{transform:scale(1)}100%{transform:scale(1.065) translate(0,-0.4%)}}'
@@ -46,6 +47,7 @@ export function StatusChip({ p, lang }) {
 // 計畫：作品系列的滿版輪播形制，一個計畫一屏
 export default function Projects() {
   const { works } = useWorks()
+  const focus = focusMap(works)
   const { lang }  = useLang()
   const isMobile  = useIsMobile()
   const isProd    = PROD_HOSTS.includes(window.location.hostname)
@@ -80,18 +82,20 @@ export default function Projects() {
 
   const background = (
     <>
-      {prevImgRef.current && <img src={prevImgRef.current} alt="" style={{ position:'absolute', inset:0, width:'100%', height:'100%', objectFit:'cover', filter:'brightness(0.42)' }} />}
+      {prevImgRef.current && <img src={prevImgRef.current} alt="" style={{ position:'absolute', inset:0, width:'100%', height:'100%', objectFit:'cover', objectPosition: focus[prevImgRef.current] || 'center', filter:'brightness(0.9)' }} />}
       {bg && <img key={activeIdx} src={bg} alt="" onLoad={() => setImgLoaded(true)} style={{ position:'absolute', inset:0,
-        width:'100%', height:'100%', objectFit:'cover', filter:'brightness(0.42)', opacity: imgLoaded ? 1 : 0,
+        width:'100%', height:'100%', objectFit:'cover', objectPosition: focus[bg] || 'center', filter:'brightness(0.9)', opacity: imgLoaded ? 1 : 0,
         transition:'opacity 1s ease', animation: imgLoaded ? 'kenBurns 6000ms ease-out forwards' : 'none' }} />}
       <div aria-hidden="true" style={{ position:'absolute', inset:0, zIndex:5, pointerEvents:'none',
-        background:'linear-gradient(to bottom, rgba(17,17,17,0.65) 0%, rgba(17,17,17,0.1) 26%, rgba(17,17,17,0.15) 50%, rgba(17,17,17,0.85) 82%, rgba(17,17,17,0.97) 100%)' }} />
+        background: isMobile
+          ? 'linear-gradient(to bottom, rgba(14,14,14,0.55) 0%, rgba(14,14,14,0) 16%, rgba(14,14,14,0) 36%, rgba(14,14,14,0.7) 52%, rgba(14,14,14,0.93) 72%, rgba(14,14,14,0.97) 100%)'
+          : 'radial-gradient(ellipse 38% 32% at 50% 54%, rgba(14,14,14,0.6) 0%, rgba(14,14,14,0) 100%), linear-gradient(to bottom, rgba(14,14,14,0.6) 0%, rgba(14,14,14,0) 18%, rgba(14,14,14,0) 72%, rgba(14,14,14,0.85) 100%)' }} />
     </>
   )
 
   const info = item && (
     <div key={activeIdx} aria-live="polite" style={{ animation:'projIn 0.9s ease forwards',
-      display:'flex', flexDirection:'column', alignItems:'center', gap: isMobile ? '10px' : '14px', textAlign:'center' }}>
+      display:'flex', flexDirection:'column', alignItems:'center', gap: isMobile ? '10px' : '14px', textAlign:'center', textShadow: TEXT_SHADOW }}>
       <p style={{ fontSize:'12px', letterSpacing:'4px', color:'var(--ocean)' }}>
         {item.type}{item.draft && <span style={{ marginLeft:'10px', color:'var(--gold)' }}>{t('draftLabel', lang)}</span>}
       </p>

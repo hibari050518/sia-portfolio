@@ -38,14 +38,14 @@
 }
 
 html {
-  background: #111;
+  background: #0e0e0e;
   -webkit-text-size-adjust: none;
   -webkit-font-smoothing: antialiased;
 }
 
 body {
   font-family: var(--serif);
-  background: #111;
+  background: #0e0e0e;
   color: var(--text-primary);
   min-height: 100vh;
 }
@@ -94,7 +94,7 @@ body::after {
 }
 
 html {
-  background: #111;
+  background: #0e0e0e;
     height: -webkit-fill-available;
   }
   body {

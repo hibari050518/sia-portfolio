@@ -8,6 +8,7 @@ import { MobileTopBar, MobileTabBar } from '../components/MobileNav'
 import SiteNav from '../components/SiteNav'
 import { LINE_ID, isProdHost } from '../config'
 import { infoLinkLive } from '../content/site'
+import { TEXT_SHADOW } from '../lib/photo'
 
 const BG = '#111'
 const STYLE = '@keyframes kenBurns{0%{transform:scale(1)}100%{transform:scale(1.065) translate(0,-0.4%)}}'
@@ -80,18 +81,20 @@ export default function Booking() {
       {bg && (
         <img src={bg} alt="" onLoad={() => setImgLoaded(true)}
           style={{ position:'absolute', inset:0, width:'100%', height:'100%',
-            objectFit:'cover', objectPosition:'center', filter:'brightness(0.38)',
+            objectFit:'cover', objectPosition:'center', filter: isMobile ? 'brightness(0.9)' : 'brightness(0.62)',
             opacity: imgLoaded ? 1 : 0, transition:'opacity 1.2s ease',
             animation: imgLoaded ? 'kenBurns 9000ms ease-out forwards' : 'none' }} />
       )}
       <div aria-hidden="true" style={{ position:'absolute', inset:0, pointerEvents:'none', zIndex:5,
-        background:'linear-gradient(to bottom, rgba(17,17,17,0.7) 0%, rgba(17,17,17,0.35) 30%, rgba(17,17,17,0.55) 70%, rgba(17,17,17,0.95) 100%)' }} />
+        background: isMobile
+          ? 'linear-gradient(to bottom, rgba(14,14,14,0.5) 0%, rgba(14,14,14,0) 14%, rgba(14,14,14,0) 30%, rgba(14,14,14,0.78) 50%, rgba(14,14,14,0.95) 70%, rgba(14,14,14,0.97) 100%)'
+          : 'linear-gradient(to right, rgba(14,14,14,0) 8%, rgba(14,14,14,0.6) 34%, rgba(14,14,14,0.6) 66%, rgba(14,14,14,0) 92%), linear-gradient(to bottom, rgba(14,14,14,0.6) 0%, rgba(14,14,14,0) 20%, rgba(14,14,14,0) 75%, rgba(14,14,14,0.85) 100%)' }} />
       {!isMobile && <SiteNav />}
       <div style={{ position:'absolute', zIndex:15, left:0, right:0,
         top: isMobile ? 'var(--topbar)' : 0,
         bottom: isMobile ? 'calc(62px + env(safe-area-inset-bottom, 0px))' : 0,
         overflowY:'auto', display:'flex', flexDirection:'column' }}>
-        <div style={{ margin:'auto', padding: isMobile ? '20px 0' : '110px 0 60px',
+        <div style={{ margin: isMobile ? 'auto 0 0' : 'auto', padding: isMobile ? '20px 0 28px' : '110px 0 60px', textShadow: TEXT_SHADOW,
           display:'flex', justifyContent:'center' }}>
           {content}
         </div>

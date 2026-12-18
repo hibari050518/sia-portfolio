@@ -10,6 +10,7 @@ import { MobileTopBar, MobileTabBar } from '../components/MobileNav'
 import FlashRulesModal from '../components/FlashRulesModal'
 import NavExtras from '../components/NavExtras'
 import { usePageMeta } from '../hooks/usePageTitle'
+import { TEXT_SHADOW, focusMap } from '../lib/photo'
 
 const BG = '#111'
 const LOGO_URL = 'https://pub-3710d2f605bf433c8902b146670ddf3d.r2.dev/Sia_logo_%E6%96%87%E5%AD%97%EF%BC%88%E7%99%BD%EF%BC%89.png'
@@ -75,6 +76,7 @@ const KB_STYLE = '@keyframes kenBurns{0%{transform:scale(1)}100%{transform:scale
 
 export default function FlashHome() {
   const { flash, loading } = useFlash()
+  const focus = focusMap(flash)
   const navigate           = useNavigate()
   const { lang }           = useLang()
   const [activeIdx,  setActiveIdx]  = useState(0)
@@ -149,13 +151,13 @@ export default function FlashHome() {
       {prevImgRef.current && (
         <img src={prevImgRef.current} alt=""
           style={{ position:'absolute', inset:0, width:'100%', height:'100%',
-            objectFit:'cover', objectPosition:'center', filter:'brightness(0.88)' }} />
+            objectFit:'cover', objectPosition: focus[prevImgRef.current] || 'center', filter:'brightness(0.88)' }} />
       )}
       {series && series.images[bgImgIdx] && (
         <img key={activeIdx + '-' + bgImgIdx} src={series.images[bgImgIdx]} alt={series.name}
           onLoad={() => setImgLoaded(true)}
           style={{ position:'absolute', inset:0, width:'100%', height:'100%',
-            objectFit:'cover', objectPosition:'center', filter:'brightness(0.88)',
+            objectFit:'cover', objectPosition: focus[series.images[bgImgIdx]] || 'center', filter:'brightness(0.88)',
             opacity: imgLoaded ? 1 : 0, transition:'opacity 1s ease',
             animation: imgLoaded ? 'kenBurns ' + BG_CYCLE_MS + 'ms ease-out forwards' : 'none' }} />
       )}
@@ -210,7 +212,7 @@ export default function FlashHome() {
       )}
       {series && (
         <div style={{
-          position:'absolute', zIndex:20,
+          position:'absolute', zIndex:20, textShadow: TEXT_SHADOW,
           bottom:'calc(62px + env(safe-area-inset-bottom, 0px))',
           left:0, right:0,
           display:'flex', flexDirection:'column', alignItems:'center',
@@ -263,14 +265,14 @@ export default function FlashHome() {
       {prevImgRef.current && (
         <img src={prevImgRef.current} alt=""
           style={{ position:'absolute', inset:0, width:'100%', height:'100%',
-            objectFit:'cover', objectPosition:'center center', filter:'brightness(0.88)' }} />
+            objectFit:'cover', objectPosition: focus[prevImgRef.current] || 'center center', filter:'brightness(0.88)' }} />
       )}
       {series && series.images[bgImgIdx] && (
         <img key={activeIdx + '-' + bgImgIdx} src={series.images[bgImgIdx]} alt={series.name}
           onLoad={() => setImgLoaded(true)}
           style={{
             position:'absolute', inset:0, width:'100%', height:'100%',
-            objectFit:'cover', objectPosition:'center center',
+            objectFit:'cover', objectPosition: focus[series.images[bgImgIdx]] || 'center center',
             filter:'brightness(0.88)',
             opacity: imgLoaded ? 1 : 0, transition:'opacity 1s ease',
             animation: imgLoaded ? 'kenBurns ' + BG_CYCLE_MS + 'ms ease-out forwards' : 'none',
@@ -299,7 +301,7 @@ export default function FlashHome() {
       </nav>
       {series && (
         <div style={{
-          position:'absolute', inset:0, zIndex:15,
+          position:'absolute', inset:0, zIndex:15, textShadow: TEXT_SHADOW,
           display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center',
           textAlign:'center', pointerEvents:'none',
           opacity: navIn ? 1 : 0, transition:'opacity 0.9s ease 0.25s',

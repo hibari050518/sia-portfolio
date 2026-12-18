@@ -10,6 +10,7 @@ import { useTouchSwipe } from '../hooks/useTouchSwipe'
 import { MobileTopBar, MobileTabBar } from '../components/MobileNav'
 import NavExtras from '../components/NavExtras'
 import { usePageMeta } from '../hooks/usePageTitle'
+import { TEXT_SHADOW, focusMap } from '../lib/photo'
 
 function LangSwitcher() {
   const { lang, setLang } = useLang()
@@ -75,6 +76,7 @@ const KB_STYLE     = '@keyframes kenBurns{0%{transform:scale(1)}100%{transform:s
 
 export default function WorksHome() {
   const { works, loading } = useWorks()
+  const focus = focusMap(works)
   const navigate           = useNavigate()
   const { lang }           = useLang()
   const [activeIdx, setActiveIdx] = useState(0)
@@ -154,18 +156,18 @@ export default function WorksHome() {
       {prevImgRef.current && (
         <img src={prevImgRef.current} alt=""
           style={{ position:'absolute', inset:0, width:'100%', height:'100%',
-            objectFit:'cover', objectPosition:'center', filter:'brightness(0.55)' }} />
+            objectFit:'cover', objectPosition: focus[prevImgRef.current] || 'center', filter:'brightness(0.92)' }} />
       )}
       {theme && theme.images[bgImgIdx] && (
         <img key={activeIdx + '-' + bgImgIdx} src={theme.images[bgImgIdx]} alt={theme.name}
           onLoad={() => setImgLoaded(true)}
           style={{ position:'absolute', inset:0, width:'100%', height:'100%',
-            objectFit:'cover', objectPosition:'center', filter:'brightness(0.55)',
+            objectFit:'cover', objectPosition: focus[theme.images[bgImgIdx]] || 'center', filter:'brightness(0.92)',
             opacity: imgLoaded ? 1 : 0, transition:'opacity 1s ease',
             animation: imgLoaded ? 'kenBurns ' + BG_CYCLE_MS + 'ms ease-out forwards' : 'none' }} />
       )}
       <div style={{ position:'absolute', inset:0, pointerEvents:'none', zIndex:5,
-        background:'linear-gradient(to bottom, rgba(17,17,17,0.60) 0%, rgba(17,17,17,0) 22%, rgba(17,17,17,0) 42%, rgba(17,17,17,0.82) 72%, rgba(17,17,17,0.97) 100%)' }} />
+        background:'linear-gradient(to bottom, rgba(14,14,14,0.5) 0%, rgba(14,14,14,0) 16%, rgba(14,14,14,0) 46%, rgba(14,14,14,0.62) 60%, rgba(14,14,14,0.9) 76%, rgba(14,14,14,0.97) 100%)' }} />
       {activeIdx > 0 && (
         <div onClick={() => go(-1)}
           style={{ position:'absolute', left:0, top:'var(--topbar)', bottom:'calc(62px + env(safe-area-inset-bottom, 0px))', width:'52px', zIndex:20, cursor:'pointer' }} />
@@ -215,7 +217,7 @@ export default function WorksHome() {
       )}
       {theme && (
         <div style={{
-          position:'absolute', zIndex:20,
+          position:'absolute', zIndex:20, textShadow: TEXT_SHADOW,
           bottom:'calc(62px + env(safe-area-inset-bottom, 0px))',
           left:0, right:0,
           display:'flex', flexDirection:'column', alignItems:'center',
@@ -258,22 +260,22 @@ export default function WorksHome() {
       {prevImgRef.current && (
         <img src={prevImgRef.current} alt=""
           style={{ position:'absolute', inset:0, width:'100%', height:'100%',
-            objectFit:'cover', objectPosition:'center center', filter:'brightness(0.58)' }} />
+            objectFit:'cover', objectPosition: focus[prevImgRef.current] || 'center center', filter:'brightness(0.84)' }} />
       )}
       {theme && theme.images[bgImgIdx] && (
         <img key={activeIdx + '-' + bgImgIdx} src={theme.images[bgImgIdx]} alt={theme.name}
           onLoad={() => setImgLoaded(true)}
           style={{
             position:'absolute', inset:0, width:'100%', height:'100%',
-            objectFit:'cover', objectPosition:'center center',
-            filter:'brightness(0.58)',
+            objectFit:'cover', objectPosition: focus[theme.images[bgImgIdx]] || 'center center',
+            filter:'brightness(0.84)',
             opacity: imgLoaded ? 1 : 0, transition:'opacity 1s ease',
             animation: imgLoaded ? 'kenBurns ' + BG_CYCLE_MS + 'ms ease-out forwards' : 'none',
           }} />
       )}
       <div style={{
         position:'absolute', inset:0, pointerEvents:'none', zIndex:5,
-        background:'linear-gradient(to bottom, rgba(17,17,17,0.65) 0%, rgba(17,17,17,0) 22%, rgba(17,17,17,0) 48%, rgba(17,17,17,0.72) 80%, rgba(17,17,17,0.94) 100%)',
+        background:'radial-gradient(ellipse 36% 30% at 50% 50%, rgba(14,14,14,0.55) 0%, rgba(14,14,14,0) 100%), linear-gradient(to bottom, rgba(14,14,14,0.6) 0%, rgba(14,14,14,0) 18%, rgba(14,14,14,0) 72%, rgba(14,14,14,0.8) 100%)',
       }} />
       <nav style={{
         position:'absolute', top:0, left:0, right:0, zIndex:30,
@@ -294,7 +296,7 @@ export default function WorksHome() {
       </nav>
       {theme && (
         <div style={{
-          position:'absolute', inset:0, zIndex:15,
+          position:'absolute', inset:0, zIndex:15, textShadow: TEXT_SHADOW,
           display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center',
           textAlign:'center', pointerEvents:'none',
           opacity: navIn ? 1 : 0, transition:'opacity 0.9s ease 0.25s',

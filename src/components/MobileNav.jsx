@@ -76,11 +76,11 @@ export function MobileTopBar() {
       <div style={{
         position: 'fixed', top: 0, left: 0, right: 0,
         height: 'var(--topbar)', boxSizing: 'border-box',
-        paddingTop: 'env(safe-area-inset-top, 0px)',
         background: '#0e0e0e',
+        boxShadow: '0 -12px 0 #0e0e0e',
         borderBottom: '0.5px solid rgba(255,255,255,0.07)',
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-        padding: '0 8px 0 18px',
+        padding: 'env(safe-area-inset-top, 0px) 8px 0 18px',
         zIndex: 200,
       }}>
         <Link to="/" style={{ display:'flex', alignItems:'center', textDecoration:'none' }}>
@@ -165,9 +165,8 @@ export function MobileTabBar() {
     <nav aria-label="Main" style={{
       position: 'fixed', bottom: 0, left: 0, right: 0,
       height: 'calc(62px + env(safe-area-inset-bottom, 0px))',
-      background: 'rgba(10,10,10,0.88)',
-      backdropFilter: 'blur(24px)',
-      WebkitBackdropFilter: 'blur(24px)',
+      background: '#0e0e0e',
+      boxShadow: '0 120px 0 #0e0e0e',
       borderTop: '0.5px solid rgba(255,255,255,0.07)',
       display: 'flex',
       zIndex: 200,
@@ -196,23 +195,28 @@ export function MobileWorkSwitch() {
   if (!WORK_PATHS.includes(pathname)) return null
   return (
     <nav aria-label={t('works', lang)} style={{
-      position:'fixed', top:'var(--topbar)', left:0, right:0, zIndex:150, height:'46px',
-      display:'flex', justifyContent:'center', alignItems:'center', gap:'28px',
-      background:'linear-gradient(to bottom, rgba(14,14,14,0.88), rgba(14,14,14,0))',
-      pointerEvents:'none',
+      position:'fixed', top:'calc(var(--topbar) + 12px)', left:0, right:0, zIndex:150,
+      display:'flex', justifyContent:'center', pointerEvents:'none',
     }}>
-      {[['/works', 'works'], ['/flash', 'flash'], ['/projects', 'projects']].map(([to, key]) => {
-        const active = pathname === to
-        return (
-          <Link key={to} to={to} aria-current={active ? 'page' : undefined} style={{
-            pointerEvents:'auto', padding:'10px 2px', textDecoration:'none',
-            fontSize:'12px', letterSpacing:'3px',
-            color: active ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.55)',
-            fontFamily: active ? 'var(--serif)' : 'inherit', fontStyle: active ? 'italic' : 'normal',
-            borderBottom: active ? '1px solid rgba(255,255,255,0.6)' : '1px solid transparent',
-          }}>{t(key, lang)}</Link>
-        )
-      })}
+      <div style={{
+        display:'flex', gap:'2px', padding:'4px', borderRadius:'999px', pointerEvents:'auto',
+        background:'rgba(14,14,14,0.62)', backdropFilter:'blur(14px)', WebkitBackdropFilter:'blur(14px)',
+        border:'0.5px solid rgba(255,255,255,0.28)', boxShadow:'0 4px 18px rgba(0,0,0,0.35)',
+      }}>
+        {[['/works', 'works'], ['/flash', 'flash'], ['/projects', 'projects']].map(([to, key]) => {
+          const active = pathname === to
+          return (
+            <Link key={to} to={to} aria-current={active ? 'page' : undefined} style={{
+              padding:'9px 20px', borderRadius:'999px', textDecoration:'none', whiteSpace:'nowrap',
+              fontSize:'13px', letterSpacing:'2.5px',
+              background: active ? 'rgba(255,255,255,0.92)' : 'transparent',
+              color: active ? '#111' : 'rgba(255,255,255,0.82)',
+              fontWeight: active ? 500 : 400,
+              transition:'background 0.25s, color 0.25s',
+            }}>{t(key, lang)}</Link>
+          )
+        })}
+      </div>
     </nav>
   )
 }

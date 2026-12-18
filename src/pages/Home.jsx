@@ -283,12 +283,12 @@ function HomeMobile() {
           {prevImgRef.current && (
             <img src={prevImgRef.current} alt=""
               style={{ position:'absolute', inset:0, width:'100%', height:'100%',
-                objectFit:'cover', objectPosition:'center 42%', filter:'brightness(0.48)' }} />
+                objectFit:'cover', objectPosition:'center 42%', filter:'brightness(0.72)' }} />
           )}
           <img key={bgIdx} src={imgs[bgIdx]} alt=""
             onLoad={() => setImgLoaded(true)}
             style={{ position:'absolute', inset:0, width:'100%', height:'100%',
-              objectFit:'cover', objectPosition:'center 42%', filter:'brightness(0.48)',
+              objectFit:'cover', objectPosition:'center 42%', filter:'brightness(0.72)',
               opacity: imgLoaded ? 1 : 0, transition:'opacity 1.4s ease',
               animation: imgLoaded ? `mKenBurns ${SWAP_INTERVAL}ms ease-out forwards` : 'none',
               transformOrigin:'center center',
