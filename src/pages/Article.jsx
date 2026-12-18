@@ -4,6 +4,7 @@ import { usePageMeta } from '../hooks/usePageTitle'
 import { useIsMobile } from '../hooks/useIsMobile'
 import AtmosPage from '../components/AtmosPage'
 import { Reveal, ContentBlocks } from '../components/Atmosphere'
+import SiteFooter from '../components/SiteFooter'
 import { ARTICLES, INFO_PAGES, tx, firstText } from '../content/site'
 
 // 文章與說明頁：首頁第二屏的形制，內容往下捲動逐段浮現
@@ -96,8 +97,8 @@ export default function Article({ kind = 'journal' }) {
         )}
         <button type="button" onClick={toTop} style={{ marginTop:'26px', padding:'10px 4px', fontSize:'12px',
           letterSpacing:'3px', color:'rgba(255,255,255,0.6)', cursor:'pointer' }}>{t('backToTop', lang) + ' ↑'}</button>
-        <p style={{ marginTop:'30px', fontSize:'12px', letterSpacing:'2px', color:'rgba(255,255,255,0.3)' }}>© SIA TATTOOIST</p>
       </Reveal>
+      <SiteFooter />
     </AtmosPage>
   )
 }

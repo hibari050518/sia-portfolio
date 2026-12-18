@@ -12,6 +12,7 @@ import About from './pages/About'
 import Booking from './pages/Booking'
 import Journal from './pages/Journal'
 import Article from './pages/Article'
+import Faq from './pages/Faq'
 import { LangProvider } from './context/LangContext'
 import './styles/global.css'
 
@@ -20,7 +21,7 @@ function Layout() {
   const isHome = pathname === '/'
   return (
     <>
-      {!isHome && pathname !== '/works' && pathname !== '/flash' && pathname !== '/loading' && !/^\/works\//.test(pathname) && !/^\/flash\//.test(pathname) && !/^\/(about|booking|journal|info)(\/|$)/.test(pathname) && <Navbar />}
+      {!isHome && pathname !== '/works' && pathname !== '/flash' && pathname !== '/loading' && !/^\/works\//.test(pathname) && !/^\/flash\//.test(pathname) && !/^\/(about|booking|journal|info|faq)(\/|$)/.test(pathname) && <Navbar />}
       <Routes>
         <Route path="/"                    element={<Home />} />
         <Route path="/works"               element={<WorksHome />} />
@@ -35,6 +36,7 @@ function Layout() {
         <Route path="/journal"             element={<Journal />} />
         <Route path="/journal/:slug"       element={<Article kind="journal" />} />
         <Route path="/info/:slug"          element={<Article kind="info" />} />
+        <Route path="/faq"                 element={<Faq />} />
       </Routes>
     </>
   )

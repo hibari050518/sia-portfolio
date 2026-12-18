@@ -4,6 +4,7 @@ import { usePageMeta } from '../hooks/usePageTitle'
 import { useIsMobile } from '../hooks/useIsMobile'
 import AtmosPage from '../components/AtmosPage'
 import { Reveal, ArticleCard, TagChip } from '../components/Atmosphere'
+import SiteFooter from '../components/SiteFooter'
 import { ARTICLES, tx } from '../content/site'
 
 // 文章列表：首頁第二屏的氛圍，文章以卡片呈現，可用標籤篩選（網址 ?tag=）
@@ -52,6 +53,7 @@ export default function Journal() {
           </Reveal>
         ))}
       </div>
+      <SiteFooter />
     </AtmosPage>
   )
 }

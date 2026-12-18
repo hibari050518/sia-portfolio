@@ -17,3 +17,7 @@ export const WIX_URL = 'https://www.sia-tattooist.tw'
 
 // 正式網址（sitemap、canonical 用）。網站搬到 sia-tattooist.tw 時改這一行
 export const SITE_URL = 'https://portfolio.sia-tattooist.tw'
+export const INSTAGRAM_URL = 'https://www.instagram.com/sia.soul.tat'
+
+// 正式站的網域：在這些網址上，草稿內容一律不顯示（預覽網址才看得到）
+export const PROD_HOSTS = ['portfolio.sia-tattooist.tw', 'sia-tattooist.tw', 'www.sia-tattooist.tw', 'sia-portfolio-five.vercel.app']

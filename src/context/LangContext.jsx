@@ -86,6 +86,13 @@ const UI = {
   allArticles:  { zh:'全部文章', en:'All articles', ko:'모든 글' },
   tocTitle:     { zh:'本篇段落', en:'In this article', ko:'목차' },
   backToTop:    { zh:'回到頂端', en:'Back to top', ko:'맨 위로' },
+  serviceCities:{ zh:'服務城市', en:'Cities', ko:'활동 도시' },
+  privacy:      { zh:'隱私政策', en:'Privacy', ko:'개인정보' },
+  aiStatement:  { zh:'AI 使用聲明', en:'AI use', ko:'AI 사용' },
+  a11y:         { zh:'無障礙聲明', en:'Accessibility', ko:'접근성' },
+  draftLabel:   { zh:'草稿', en:'Draft', ko:'초안' },
+  draftAnswer:  { zh:'這一題還在撰寫中。', en:'This answer is being written.', ko:'답변을 준비 중입니다.' },
+  footerNav:    { zh:'頁尾連結', en:'Footer', ko:'바닥글' },
 }
 
 export function formatSize(value, lang) {

@@ -25,7 +25,7 @@ async function sheet(name) {
 
 const seg = s => encodeURIComponent(String(s))
 const paths = new Set([
-  '/', '/works', '/flash', '/about', '/journal', '/booking',
+  '/', '/works', '/flash', '/about', '/journal', '/booking', '/faq',
   ...ARTICLES.filter(a => !a.draft).map(a => '/journal/' + seg(a.slug)),
   ...INFO_PAGES.filter(p => !p.draft).map(p => '/info/' + seg(p.slug)),
 ])

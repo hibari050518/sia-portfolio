@@ -6,6 +6,7 @@ import { useIsMobile } from '../hooks/useIsMobile'
 import { usePageMeta } from '../hooks/usePageTitle'
 import { MobileTopBar, MobileTabBar } from '../components/MobileNav'
 import SiteNav from '../components/SiteNav'
+import SiteFooter from '../components/SiteFooter'
 import {
   AtmosphereStyles, StarField, BreathingSides, Reveal, ScrollHint,
   ContentBlocks, ArticleCard, useCursorTrail, BG,
@@ -90,7 +91,7 @@ export default function About() {
           <ContentBlocks blocks={ABOUT.blocks} lang={lang} compact />
           {beliefs}
           {moreBlock}
-          <p style={{ marginTop:'72px', fontSize:'12px', letterSpacing:'2px', color:'rgba(255,255,255,0.3)' }}>© SIA TATTOOIST</p>
+          <SiteFooter />
         </div>
       </main>
       <MobileTabBar />
@@ -117,7 +118,8 @@ export default function About() {
           <ContentBlocks blocks={ABOUT.blocks} lang={lang} />
           {beliefs}
           {moreBlock}
-          <p style={{ margin:'110px 0 40px', fontSize:'12px', letterSpacing:'2px', color:'rgba(255,255,255,0.3)' }}>© SIA TATTOOIST</p>
+          <SiteFooter />
+          <div style={{ height:'40px' }} />
         </div>
       </main>
       <ScrollHint visible={!scrolled} />

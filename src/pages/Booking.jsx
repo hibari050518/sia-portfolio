@@ -66,7 +66,7 @@ export default function Booking() {
       <div style={{ display:'flex', gap:'22px', marginTop: isMobile ? '2px' : '10px', ...rise(1.1) }}>
         <Link to="/info/booking-notes" style={{ fontSize:'12px', letterSpacing:'2px',
           color:'rgba(255,255,255,0.6)', padding:'10px 0' }}>{t('bookingNotes', lang)}</Link>
-        <Link to="/info/faq" style={{ fontSize:'12px', letterSpacing:'2px',
+        <Link to="/faq" style={{ fontSize:'12px', letterSpacing:'2px',
           color:'rgba(255,255,255,0.6)', padding:'10px 0' }}>{t('faq', lang)}</Link>
       </div>
     </div>

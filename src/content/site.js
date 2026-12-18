@@ -161,6 +161,7 @@ export const ARTICLES = [
 export const INFO_PAGES = [
   { slug: 'booking-notes', title: { zh: '預約須知', en: 'Before you book', ko: '예약 전 안내' }, draft: true, blocks: [] },
   { slug: 'faq', title: { zh: '常見問題', en: 'FAQ', ko: '자주 묻는 질문' }, draft: true, blocks: [] },
+  { slug: 'privacy', title: { zh: '隱私政策', en: 'Privacy policy', ko: '개인정보 처리방침' }, draft: true, blocks: [] },
   { slug: 'ai-statement', title: { zh: 'AI 使用聲明', en: 'How AI is used here', ko: 'AI 사용 안내' }, draft: true, blocks: [] },
   { slug: 'accessibility', title: { zh: '無障礙聲明', en: 'Accessibility', ko: '접근성 안내' }, draft: true, blocks: [] },
 ]
@@ -170,3 +171,42 @@ export function firstText(blocks) {
   const b = (blocks || []).find(x => x.t === 'p')
   return b ? String(b.text).replace(/\n+/g, '') : ''
 }
+
+// ── 頁尾（每一頁底部的同一份基本資料）──
+// 品牌句取自 Notion「官方網站製作 › 沃土 x Sia Tattooist」；服務城市取自舊 Wix 網站，請確認是否仍正確
+export const FOOTER = {
+  tagline: {
+    zh: '由沃土製作的刺青計畫，持續探索土地、身體與信念之間的關係。',
+    en: 'A tattoo project by Wotu Studio, exploring the connection between land, body, and belief.',
+  },
+  cities: ['台北', '台中', '台南', '高雄'],
+}
+
+// ── 常見問題 ──
+// 依客人所在的階段分類（取自 Notion「Ask Kelly」筆記：構思中／要預約／已有刺青）
+// 內容來源：Notion「網站常見問題」資料庫。draft: true 的題目只在預覽網址顯示
+export const FAQ_STAGES = ['構思中', '準備預約', '已經刺青']
+export const FAQ = [
+  { q: '我還不確定要刺什麼，可以先聊聊嗎？', stage: '構思中', draft: true, blocks: [] },
+  { q: '疤痕可以刺青嗎？', stage: '構思中', draft: true, blocks: [] },
+  { q: '你的服務一定要抽卡嗎？可以跳過嗎？', stage: '構思中', draft: true, blocks: [] },
+  { q: '為什麼是「以宇宙最高之愛之名」？我的信仰不同，可以嗎？', stage: '構思中', draft: true, blocks: [] },
+  { q: '會抽到「不好的牌」嗎？', stage: '構思中', draft: true, blocks: [] },
+  { q: '在解讀完卡牌後，我可以決定不要把卡牌的訊息放到刺青裡嗎？', stage: '構思中', draft: true, blocks: [] },
+  { q: '認領圖要怎麼預約？', stage: '準備預約', draft: true, blocks: [] },
+  { q: '訂金怎麼付？可以改期嗎？', stage: '準備預約', draft: true, blocks: [] },
+  { q: '你會在哪些城市刺青？', stage: '準備預約', draft: true, blocks: [] },
+  { q: '幾歲可以刺青？', stage: '準備預約', draft: true, blocks: [] },
+  {
+    q: '刺青過程中可以暫停嗎？', stage: '準備預約', draft: true,
+    // 取自〈刺青理念〉＃退場與自由
+    blocks: [
+      { t: 'p', text: '我希望你在過程中，有選擇暫停的自由。' },
+      { t: 'p', text: '無論是身體的疲憊，或心裡的猶豫，這份暫停，都是被允許的。' },
+      { t: 'p', text: '這不是中斷－－而是尊重身體、尊重當下、尊重自己的節奏。\n刺青，會發生在全然舒適的節奏裡。' },
+    ],
+  },
+  { q: '刺完要怎麼照顧？', stage: '已經刺青', draft: true, blocks: [] },
+  { q: '有補色嗎？', stage: '已經刺青', draft: true, blocks: [] },
+  { q: '我之前有請 Sia 刺青過，這次也需要抽牌嗎？', stage: '已經刺青', draft: true, blocks: [] },
+]
