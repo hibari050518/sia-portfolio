@@ -288,7 +288,7 @@ export function ContentBlocks({ blocks, lang, compact }) {
     if (b.t === 'ul') return (
       <Reveal key={i} as="ul" style={{ listStyle:'none', padding:0, margin: compact ? '0 0 22px' : '0 0 26px' }}>
         {b.items.map((it, k) => (
-          <li key={k} style={{ position:'relative', paddingLeft:'18px', fontSize: body, lineHeight:2,
+          <li key={k} style={{ position:'relative', paddingLeft:'18px', fontSize: body, lineHeight:2, fontVariantNumeric:'lining-nums',
             letterSpacing:'0.5px', color:'rgba(255,255,255,0.8)', marginBottom:'8px' }}>
             <span aria-hidden="true" style={{ position:'absolute', left:'2px', top:'0.85em', width:'4px', height:'4px',
               borderRadius:'50%', background:'rgba(255,255,255,0.55)' }} />
@@ -307,7 +307,7 @@ export function ContentBlocks({ blocks, lang, compact }) {
       </Reveal>
     )
     return (
-      <Reveal key={i} as="p" style={{ fontSize: body, lineHeight:2.2, letterSpacing:'0.5px',
+      <Reveal key={i} as="p" style={{ fontSize: body, lineHeight:2.2, letterSpacing:'0.5px', fontVariantNumeric:'lining-nums',
         color:'rgba(255,255,255,0.8)', whiteSpace:'pre-line', marginBottom: compact ? '22px' : '26px' }}>
         {tx(b.text, lang)}
       </Reveal>

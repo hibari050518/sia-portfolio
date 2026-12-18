@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useLang, t } from '../context/LangContext'
 import { useIsMobile } from '../hooks/useIsMobile'
@@ -17,6 +18,8 @@ const WARM = '#c8916e'
 const STYLE = `
 @keyframes svcBreath { 0%,100% { opacity:.7; transform:translate(-50%,-50%) scale(1) } 50% { opacity:1; transform:translate(-50%,-50%) scale(1.35) } }
 @keyframes svcIn { from { opacity:0; transform:translateY(10px) } to { opacity:1; transform:none } }
+@keyframes svcUp { from { transform:translateY(100%) } to { transform:none } }
+@keyframes svcFade { from { opacity:0 } to { opacity:1 } }
 .svc-switch a:focus-visible, .svc-steps button:focus-visible { outline:1px solid rgba(255,255,255,.7); outline-offset:3px }
 `
 const eyebrow = { fontSize:'12px', letterSpacing:'4.5px', textTransform:'uppercase', color:'var(--ocean)' }
@@ -115,13 +118,47 @@ function PhotoKV({ src, focus, m }) {
   )
 }
 
+// ── 完整說明：從下方滑出的面板，不會把頁面拉長 ──
+function Sheet({ title, onClose, children, m }) {
+  const closeRef = useRef(null)
+  useEffect(() => {
+    const prev = document.activeElement
+    closeRef.current?.focus()
+    const onKey = (e) => { if (e.key === 'Escape') onClose() }
+    document.addEventListener('keydown', onKey)
+    return () => { document.removeEventListener('keydown', onKey); prev?.focus?.() }
+  }, [])
+  // 用 portal 放到 body 底下，才不會被外層的動畫影響位置
+  return createPortal(
+    <div onClick={onClose} style={{ position:'fixed', inset:0, zIndex:400, background:'rgba(0,0,0,0.6)',
+      display:'flex', alignItems: m ? 'flex-end' : 'center', justifyContent:'center', animation:'svcFade 0.3s ease both' }}>
+      <div role="dialog" aria-modal="true" aria-label={title} onClick={e => e.stopPropagation()}
+        style={{ width: m ? '100%' : 'min(600px, 92vw)', maxHeight: m ? '84vh' : '82vh', overflowY:'auto',
+          background:'#141414', border:'1px solid rgba(255,255,255,0.12)', borderRadius: m ? '18px 18px 0 0' : '4px',
+          padding: m ? '10px 26px calc(30px + env(safe-area-inset-bottom, 0px))' : '18px 40px 36px', textAlign:'left',
+          animation: m ? 'svcUp 0.38s cubic-bezier(.22,.61,.36,1) both' : 'svcIn 0.35s ease both' }}>
+        {m && <div aria-hidden="true" style={{ width:'40px', height:'4px', borderRadius:'2px', background:'rgba(255,255,255,0.25)', margin:'0 auto 6px' }} />}
+        <div style={{ position:'sticky', top: m ? '-10px' : '-18px', background:'#141414', display:'flex', alignItems:'center',
+          justifyContent:'space-between', gap:'12px', padding:'10px 0 12px', borderBottom:'1px solid rgba(255,255,255,0.1)', zIndex:1 }}>
+          <h4 style={serif('20px', { color:'rgba(255,255,255,0.95)', lineHeight:1.5 })}>{title}</h4>
+          <button ref={closeRef} type="button" onClick={onClose} aria-label="關閉" style={{ width:'44px', height:'44px', flex:'none',
+            fontSize:'22px', color:'rgba(255,255,255,0.75)', cursor:'pointer' }}>×</button>
+        </div>
+        <div style={{ paddingTop:'8px' }}>{children}</div>
+      </div>
+    </div>,
+    document.body
+  )
+}
+
 // ── 流程：一排編號，一次看一步 ──
 function Stepper({ flow, m, lang }) {
   const steps = [...flow.steps, ...(flow.closing ? [{ n:'☾', title: flow.closing.title, closing: flow.closing }] : [])]
   const [cur, setCur] = useState(0)
+  const [sheet, setSheet] = useState(false)
   const panelRef = useRef(null)
   const st = steps[cur]
-  const go = (i) => setCur(Math.max(0, Math.min(steps.length - 1, i)))
+  const go = (i) => { setSheet(false); setCur(Math.max(0, Math.min(steps.length - 1, i))) }
   const onKey = (e) => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1) }
   const size = m ? 38 : 44
   return (
@@ -138,7 +175,7 @@ function Stepper({ flow, m, lang }) {
           const active = i === cur, done = i < cur
           return (
             <button key={i} type="button" role="tab" id={'step-tab-' + i} aria-selected={active} aria-controls="step-panel"
-              tabIndex={active ? 0 : -1} onClick={() => setCur(i)}
+              tabIndex={active ? 0 : -1} onClick={() => go(i)}
               style={{ position:'relative', zIndex:1, width: size + 'px', height: size + 'px', borderRadius:'50%', cursor:'pointer',
                 display:'flex', alignItems:'center', justifyContent:'center', background:'#0e0e0e',
                 border: active ? '1px solid rgba(255,255,255,0.9)' : `1px solid ${done ? 'rgba(200,145,110,0.6)' : 'rgba(255,255,255,0.25)'}`,
@@ -151,15 +188,45 @@ function Stepper({ flow, m, lang }) {
         })}
       </div>
       <div ref={panelRef} role="tabpanel" id="step-panel" aria-labelledby={'step-tab-' + cur} key={cur}
-        style={{ textAlign:'left', animation:'svcIn 0.5s ease both', minHeight: m ? '120px' : '140px' }}>
+        style={{ animation:'svcIn 0.5s ease both', minHeight: m ? '150px' : '170px' }}>
         <h4 style={serif(m ? '20px' : '22px', { color:'rgba(255,255,255,0.95)', lineHeight:1.6, textAlign:'center', marginBottom:'18px' })}>
           {st.title}
         </h4>
-        {st.closing
-          ? <div style={{ textAlign:'center' }}>{lines(st.closing.text, m)}
-              <p style={serif('24px', { color:'rgba(255,255,255,0.9)' })}>{st.closing.end}</p></div>
-          : st.blocks && <ContentBlocks blocks={st.blocks} lang={lang} compact />}
+        {st.points && (
+          <ul style={{ listStyle:'none', padding:0, margin:'0 auto', maxWidth:'460px', textAlign:'left',
+            border:'1px solid rgba(255,255,255,0.12)', background:'rgba(255,255,255,0.02)' }}>
+            {st.points.map((pt, i) => (
+              <li key={i} style={{ position:'relative', padding:'13px 16px 13px 38px', fontSize:'14.5px', lineHeight:1.75, fontVariantNumeric:'lining-nums',
+                color:'rgba(255,255,255,0.86)', borderTop: i ? '1px solid rgba(255,255,255,0.08)' : 'none' }}>
+                <span aria-hidden="true" style={{ position:'absolute', left:'17px', top:'22px', width:'5px', height:'5px', borderRadius:'50%',
+                  background: WARM, boxShadow:'0 0 6px 1px rgba(200,145,110,0.6)' }} />
+                {pt}
+              </li>
+            ))}
+          </ul>
+        )}
+        {st.closing && (
+          <div style={{ textAlign:'center' }}>
+            {lines([st.closing.text[st.closing.excerpt ?? 0]], m)}
+            <p style={serif('24px', { color:'rgba(255,255,255,0.9)' })}>{st.closing.end}</p>
+          </div>
+        )}
+        {(st.blocks || st.closing) && (
+          <div style={{ textAlign:'center', marginTop:'14px' }}>
+            <button type="button" onClick={() => setSheet(true)} style={{ padding:'12px 4px', minHeight:'44px', cursor:'pointer',
+              fontSize:'12px', letterSpacing:'3px', color:'rgba(255,255,255,0.75)', borderBottom:'1px solid rgba(255,255,255,0.3)' }}>
+              {t('readFull', lang)}
+            </button>
+          </div>
+        )}
       </div>
+      {sheet && (
+        <Sheet title={st.title} onClose={() => setSheet(false)} m={m}>
+          {st.closing
+            ? <>{lines(st.closing.text, m, { textAlign:'center' })}<p style={serif('24px', { color:'rgba(255,255,255,0.9)', textAlign:'center' })}>{st.closing.end}</p></>
+            : <ContentBlocks blocks={st.blocks} lang={lang} compact />}
+        </Sheet>
+      )}
       <div style={{ display:'flex', justifyContent:'space-between', marginTop:'14px' }}>
         <button type="button" onClick={() => go(cur - 1)} disabled={cur === 0} style={{ padding:'12px 2px', minHeight:'44px',
           fontSize:'12px', letterSpacing:'2.5px', color:'rgba(255,255,255,0.65)', opacity: cur === 0 ? 0 : 1, cursor:'pointer' }}>
