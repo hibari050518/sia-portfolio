@@ -280,11 +280,12 @@ export default function Services() {
     <AtmosPage width={720}>
       <style>{STYLE}</style>
       <div style={{ textAlign:'center' }}>
-        <Reveal delay={150} as="p" style={{ ...eyebrow, marginBottom:'12px' }}>{S.waysEn}</Reveal>
-        <Reveal delay={300} as="h1" style={serif('clamp(28px, 3vw, 42px)', { lineHeight:1.35, color:'rgba(255,255,255,0.95)', marginBottom:'18px' })}>
-          {S.waysTitle}
+        <Reveal delay={100}><Link to="/booking" style={{ display:'inline-block', fontSize:'12px', letterSpacing:'3px',
+          color:'rgba(255,255,255,0.6)', padding:'10px 0', marginBottom:'14px' }}>{'← ' + t('booking', lang)}</Link></Reveal>
+        <Reveal delay={200} as="p" style={{ ...eyebrow, marginBottom:'12px' }}>Booking Flow</Reveal>
+        <Reveal delay={300} as="h1" style={serif('clamp(28px, 3vw, 40px)', { lineHeight:1.35, color:'rgba(255,255,255,0.95)', marginBottom:'26px' })}>
+          刺青服務與流程
         </Reveal>
-        <Reveal delay={450}>{lines([S.waysIntro], m, { marginBottom:'26px' })}</Reveal>
       </div>
       <div ref={topRef} style={{ scrollMarginTop: m ? 0 : '86px' }} />
       <ServiceSwitch items={S.items} current={item.key} m={m} />
