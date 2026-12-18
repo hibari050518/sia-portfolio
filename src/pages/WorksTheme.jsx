@@ -8,6 +8,7 @@ import { useIsMobile } from '../hooks/useIsMobile'
 import { useTouchSwipe } from '../hooks/useTouchSwipe'
 import { MobileTopBar, MobileTabBar } from '../components/MobileNav'
 import NavExtras from '../components/NavExtras'
+import { usePageMeta } from '../hooks/usePageTitle'
 
 function LangSwitcher() {
   const { lang, setLang } = useLang()
@@ -89,6 +90,8 @@ export default function WorksTheme() {
         ? themeWorks[0].theme_description || ''
         : themeWorks[0][`theme_description_${lang}`] || themeWorks[0].theme_description || '')
     : ''
+
+  usePageMeta({ title: getThemeName(works, decoded, lang), description: themeDescription })
 
   const go = (delta) => setActiveIdx(i => Math.max(0, Math.min(total - 1, i + delta)))
 

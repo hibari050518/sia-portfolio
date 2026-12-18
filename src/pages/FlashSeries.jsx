@@ -7,6 +7,7 @@ import { useIsMobile } from '../hooks/useIsMobile'
 import { useTouchSwipe } from '../hooks/useTouchSwipe'
 import { MobileTopBar, MobileTabBar } from '../components/MobileNav'
 import NavExtras from '../components/NavExtras'
+import { usePageMeta } from '../hooks/usePageTitle'
 
 const BG = '#111'
 
@@ -85,6 +86,7 @@ export default function FlashSeries() {
   const seriesItems     = flash.filter(f => f.series === decoded)
   const total           = seriesItems.length
   const seriesDesc      = seriesItems[0]?.series_description || ''
+  usePageMeta({ title: getSeriesName(flash, decoded, lang), description: seriesDesc })
 
   const go = (delta) => setActiveIdx(i => Math.max(0, Math.min(total - 1, i + delta)))
 

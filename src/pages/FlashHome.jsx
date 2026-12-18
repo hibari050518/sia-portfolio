@@ -9,6 +9,7 @@ import { useTouchSwipe } from '../hooks/useTouchSwipe'
 import { MobileTopBar, MobileTabBar } from '../components/MobileNav'
 import FlashRulesModal from '../components/FlashRulesModal'
 import NavExtras from '../components/NavExtras'
+import { usePageMeta } from '../hooks/usePageTitle'
 
 const BG = '#111'
 const LOGO_URL = 'https://pub-3710d2f605bf433c8902b146670ddf3d.r2.dev/Sia_logo_%E6%96%87%E5%AD%97%EF%BC%88%E7%99%BD%EF%BC%89.png'
@@ -99,6 +100,7 @@ export default function FlashHome() {
   })
   const total  = seriesData.length
   const series = seriesData[activeIdx]
+  usePageMeta({ title: t('flash', lang) })
 
   useEffect(() => {
     prevImgRef.current = null

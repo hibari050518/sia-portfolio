@@ -8,6 +8,7 @@ import { useIsMobile } from '../hooks/useIsMobile'
 import { useTouchSwipe } from '../hooks/useTouchSwipe'
 import { MobileTopBar, MobileTabBar } from '../components/MobileNav'
 import NavExtras from '../components/NavExtras'
+import { usePageMeta } from '../hooks/usePageTitle'
 
 function LangSwitcher() {
   const { lang, setLang } = useLang()
@@ -94,6 +95,7 @@ export default function WorkDetail() {
     ? [work.image_url, work.image_url_2, work.image_url_3].filter(Boolean)
     : []
   const isVideoOnly = images.length === 0 && !!work?.video_url
+  usePageMeta({ title: work ? gl(work, 'title', lang) : null, description: work ? gl(work, 'story', lang) : '' })
 
   useEffect(() => {
     setImgLoaded(false)

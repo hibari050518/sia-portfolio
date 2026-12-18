@@ -8,6 +8,7 @@ import { useTouchSwipe } from '../hooks/useTouchSwipe'
 import { MobileTopBar, MobileTabBar } from '../components/MobileNav'
 import FlashRulesModal from '../components/FlashRulesModal'
 import NavExtras from '../components/NavExtras'
+import { usePageMeta } from '../hooks/usePageTitle'
 
 const BG    = '#111'
 const PANEL = '#161616'
@@ -98,6 +99,7 @@ export default function FlashDetail() {
   const images = item
     ? [item.image_url, item.image_url_2, item.image_url_3].filter(Boolean)
     : []
+  usePageMeta({ title: item ? (item['title_' + lang] || item.title) : null, description: item ? (item['description_' + lang] || item.description) : '' })
 
   useEffect(() => {
     setImgLoaded(false)

@@ -14,3 +14,6 @@ export const LINE_ID = '@sia_tat'
 
 // 主站網址
 export const WIX_URL = 'https://www.sia-tattooist.tw'
+
+// 正式網址（sitemap、canonical 用）。網站搬到 sia-tattooist.tw 時改這一行
+export const SITE_URL = 'https://portfolio.sia-tattooist.tw'

@@ -1,54 +1,61 @@
 import { Link, useParams } from 'react-router-dom'
 import { useLang, t } from '../context/LangContext'
-import { usePageTitle } from '../hooks/usePageTitle'
-import ReadingShell from '../components/ReadingShell'
-import { ARTICLES, INFO_PAGES, tx } from '../content/site'
+import { usePageMeta } from '../hooks/usePageTitle'
+import { useIsMobile } from '../hooks/useIsMobile'
+import AtmosPage from '../components/AtmosPage'
+import { Reveal, ContentBlocks } from '../components/Atmosphere'
+import { ARTICLES, INFO_PAGES, tx, firstText } from '../content/site'
 
-// 文章與說明頁共用的閱讀版面
-// kind = 'journal' 讀 ARTICLES；kind = 'info' 讀 INFO_PAGES
+// 文章與說明頁：首頁第二屏的形制，內容往下捲動逐段浮現
 export default function Article({ kind = 'journal' }) {
   const { slug } = useParams()
   const { lang } = useLang()
-  const list = kind === 'info' ? INFO_PAGES : ARTICLES
-  const item = list.find(x => x.slug === slug)
+  const isMobile = useIsMobile()
+  const list  = kind === 'info' ? INFO_PAGES : ARTICLES
+  const item  = list.find(x => x.slug === slug)
   const title = item ? tx(item.title, lang) : t('notFound', lang)
-  usePageTitle(title)
+  usePageMeta({ title, description: item ? firstText(item.blocks) : '' })
 
-  const label = kind === 'info' ? t('infoTitle', lang) : t('journal', lang)
-  const body  = item ? (item.body_i18n?.[lang] || item.body || []) : []
+  const published = ARTICLES.filter(a => !a.draft)
+  const idx  = kind === 'journal' ? published.findIndex(a => a.slug === slug) : -1
+  const next = idx >= 0 && idx < published.length - 1 ? published[idx + 1] : null
 
   return (
-    <ReadingShell>
-      <Link to="/journal" style={{ display:'inline-block', fontSize:'12px', letterSpacing:'2px',
-        textTransform:'uppercase', color:'rgba(255,255,255,0.6)', padding:'10px 0', marginBottom:'18px' }}>
-        {'← ' + t('journal', lang)}
-      </Link>
+    <AtmosPage>
+      <Reveal delay={100}>
+        <Link to="/journal" style={{ display:'inline-block', fontSize:'12px', letterSpacing:'3px',
+          textTransform:'uppercase', color:'rgba(255,255,255,0.6)', padding:'10px 0', marginBottom:'26px' }}>
+          {'← ' + t('journal', lang)}
+        </Link>
+      </Reveal>
       <article>
-        <p style={{ fontSize:'12px', letterSpacing:'5px', textTransform:'uppercase',
-          color:'var(--ocean)', marginBottom:'18px' }}>{label}</p>
-        <h1 style={{ fontFamily:'var(--serif)', fontStyle:'italic', fontWeight:300,
-          fontSize:'clamp(26px, 4vw, 42px)', color:'rgba(255,255,255,0.94)',
-          lineHeight:1.35, marginBottom:'30px' }}>{title}</h1>
-
-        {item && tx(item.summary, lang) && (
-          <p style={{ fontSize:'16px', lineHeight:2.1, color:'rgba(255,255,255,0.8)',
-            fontStyle:'italic', marginBottom:'34px',
-            borderLeft:'1px solid rgba(255,255,255,0.22)', paddingLeft:'18px' }}>
-            {tx(item.summary, lang)}
-          </p>
+        {item?.subtitle && (
+          <Reveal delay={250} as="p" style={{ fontSize:'12px', letterSpacing:'3px', textTransform:'uppercase',
+            color:'var(--ocean)', marginBottom:'16px', lineHeight:1.8 }}>{item.subtitle}</Reveal>
         )}
-
-        {body.map((para, i) => (
-          <p key={i} style={{ fontSize:'16px', lineHeight:2.1, color:'rgba(255,255,255,0.82)',
-            marginBottom:'24px' }}>{para}</p>
-        ))}
-
-        {item && item.draft && body.length === 0 && (
-          <p style={{ fontSize:'14px', letterSpacing:'2px', color:'rgba(255,255,255,0.6)' }}>
+        <Reveal delay={450} as="h1" style={{ fontFamily:'var(--serif)', fontStyle:'italic', fontWeight:300,
+          fontSize:'clamp(32px, 3.2vw, 46px)', lineHeight:1.3, color:'rgba(255,255,255,0.94)' }}>
+          {title}
+        </Reveal>
+        <Reveal delay={650} aria-hidden="true" style={{ width:'1px', height:'64px', margin:'34px auto 40px',
+          background:'linear-gradient(to bottom, rgba(255,255,255,0.4), transparent)' }} />
+        <ContentBlocks blocks={item?.blocks} lang={lang} compact={isMobile} />
+        {item && item.draft && (!item.blocks || item.blocks.length === 0) && (
+          <Reveal as="p" style={{ fontSize:'14px', letterSpacing:'2px', color:'rgba(255,255,255,0.6)' }}>
             {t('drafting', lang)}
-          </p>
+          </Reveal>
         )}
       </article>
-    </ReadingShell>
+      <Reveal style={{ marginTop:'90px', display:'flex', flexDirection:'column', alignItems:'center', gap:'6px' }}>
+        {next && (
+          <Link to={'/journal/' + next.slug} style={{ padding:'12px 0', textDecoration:'none' }}>
+            <span style={{ display:'block', fontSize:'12px', letterSpacing:'3px', color:'rgba(255,255,255,0.5)' }}>NEXT</span>
+            <span style={{ display:'block', marginTop:'6px', fontFamily:'var(--serif)', fontStyle:'italic',
+              fontSize:'22px', color:'rgba(255,255,255,0.9)' }}>{tx(next.title, lang) + ' →'}</span>
+          </Link>
+        )}
+        <p style={{ marginTop:'40px', fontSize:'12px', letterSpacing:'2px', color:'rgba(255,255,255,0.3)' }}>© SIA TATTOOIST</p>
+      </Reveal>
+    </AtmosPage>
   )
 }

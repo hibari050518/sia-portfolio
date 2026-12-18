@@ -9,6 +9,7 @@ import { useIsMobile } from '../hooks/useIsMobile'
 import { useTouchSwipe } from '../hooks/useTouchSwipe'
 import { MobileTopBar, MobileTabBar } from '../components/MobileNav'
 import NavExtras from '../components/NavExtras'
+import { usePageMeta } from '../hooks/usePageTitle'
 
 function LangSwitcher() {
   const { lang, setLang } = useLang()
@@ -81,6 +82,7 @@ export default function WorksHome() {
   const [imgLoaded, setImgLoaded] = useState(false)
   const [bgImgIdx,  setBgImgIdx]  = useState(0)
   const prevImgRef = useRef(null)
+  usePageMeta({ title: t('works', lang) })
 
   useEffect(() => {
     const timer = setTimeout(() => setNavIn(true), 300)
