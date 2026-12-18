@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useWorks } from '../hooks/useSheets'
 import { useLang, t } from '../context/LangContext'
 import { useIsMobile } from '../hooks/useIsMobile'
@@ -7,11 +8,12 @@ import { MobileTopBar, MobileTabBar } from '../components/MobileNav'
 import SiteNav from '../components/SiteNav'
 import {
   AtmosphereStyles, StarField, BreathingSides, Reveal, ScrollHint,
-  ContentBlocks, useCursorTrail, BG,
+  ContentBlocks, ArticleCard, useCursorTrail, BG,
 } from '../components/Atmosphere'
-import { ABOUT } from '../content/site'
+import { ABOUT, ARTICLES } from '../content/site'
 
 // 關於：電腦版首頁的形制 — 左右作品照片呼吸，中間是 Sia 的原文，往下捲動逐段浮現
+// 較長的段落（身體語言與界線、工作方式、沃土）放在文章，頁尾用卡片連過去
 export default function About() {
   const { works } = useWorks()
   const { lang }  = useLang()
@@ -39,6 +41,37 @@ export default function About() {
       marginBottom:'26px' }}>{p}</Reveal>
   ))
 
+
+  const beliefs = (
+    <div style={{ display:'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, minmax(0, 1fr))',
+      gap: isMobile ? '6px' : '10px 30px', margin: isMobile ? '18px 0 0' : '26px 0 0', textAlign:'center' }}>
+      {ABOUT.beliefs.map((b, i) => (
+        <Reveal key={b.title} delay={isMobile ? 0 : i * 150} style={{ padding: isMobile ? '22px 0' : '18px 0' }}>
+          <h3 style={{ fontWeight:400, fontSize:'17px', letterSpacing:'2px', color:'var(--gold)',
+            lineHeight:1.6, marginBottom:'10px' }}>{b.title}</h3>
+          <p style={{ fontSize:'15px', lineHeight:2.1, letterSpacing:'0.5px', color:'rgba(255,255,255,0.8)',
+            whiteSpace:'pre-line' }}>{b.text}</p>
+        </Reveal>
+      ))}
+    </div>
+  )
+  const more = ARTICLES.filter(a => !a.draft && (a.tags || []).includes(ABOUT.moreTag))
+  const moreBlock = (
+    <div style={{ marginTop: isMobile ? '64px' : '90px' }}>
+      <Reveal as="h2" style={{ fontSize:'13px', fontWeight:400, letterSpacing:'5px', textTransform:'uppercase',
+        color:'var(--ocean)', marginBottom:'22px' }}>{t('readMore', lang)}</Reveal>
+      <div style={{ display:'grid', gap:'12px' }}>
+        {more.map((a, i) => (
+          <Reveal key={a.slug} delay={i * 140}><ArticleCard a={a} lang={lang} compact /></Reveal>
+        ))}
+      </div>
+      <Reveal style={{ marginTop:'22px' }}>
+        <Link to="/journal" style={{ display:'inline-block', padding:'12px 0', fontSize:'13px', letterSpacing:'3px',
+          color:'rgba(255,255,255,0.75)' }}>{t('allArticles', lang) + ' →'}</Link>
+      </Reveal>
+    </div>
+  )
+
   if (isMobile) return (
     <div style={{ position:'fixed', inset:0, background:BG, overflow:'hidden' }}>
       <AtmosphereStyles />
@@ -55,6 +88,8 @@ export default function About() {
         <div style={{ padding:'28px 32px 72px', textAlign:'center' }}>
           {introText}
           <ContentBlocks blocks={ABOUT.blocks} lang={lang} compact />
+          {beliefs}
+          {moreBlock}
           <p style={{ marginTop:'72px', fontSize:'12px', letterSpacing:'2px', color:'rgba(255,255,255,0.3)' }}>© SIA TATTOOIST</p>
         </div>
       </main>
@@ -80,6 +115,8 @@ export default function About() {
             {introText}
           </section>
           <ContentBlocks blocks={ABOUT.blocks} lang={lang} />
+          {beliefs}
+          {moreBlock}
           <p style={{ margin:'110px 0 40px', fontSize:'12px', letterSpacing:'2px', color:'rgba(255,255,255,0.3)' }}>© SIA TATTOOIST</p>
         </div>
       </main>

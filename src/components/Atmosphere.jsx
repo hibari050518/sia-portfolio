@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { Link } from 'react-router-dom'
-import { tx } from '../content/site'
+import { tx, firstText } from '../content/site'
 
 // ═══════════════════════════════════════════════════
 // 作品集首頁的氛圍元件：星點、呼吸側圖、游標光點、捲動浮現
@@ -35,6 +35,10 @@ const CSS = `
 @keyframes scrollFlow { 0% { top: -28px; } 100% { top: 56px; } }
 .atm-scroll { scrollbar-width: none; -ms-overflow-style: none; }
 .atm-scroll::-webkit-scrollbar { display: none; }
+.atm-card { transition: border-color 0.3s ease, background 0.3s ease; }
+.atm-card:hover { border-color: rgba(255,255,255,0.42) !important; background: rgba(31,48,64,0.55) !important; }
+.atm-chip { transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease; }
+.atm-chip:hover { border-color: rgba(255,255,255,0.55) !important; color: rgba(255,255,255,0.95) !important; }
 `
 export function AtmosphereStyles() {
   return <style>{CSS}</style>
@@ -297,4 +301,53 @@ export function ContentBlocks({ blocks, lang, compact }) {
       </Reveal>
     )
   })
+}
+
+// 文章卡片（文章列表與關於頁共用）
+export function ArticleCard({ a, index, lang, compact }) {
+  return (
+    <Link to={'/journal/' + a.slug} className="atm-card" style={{
+      display:'flex', flexDirection:'column', alignItems:'center', textAlign:'center',
+      height:'100%', boxSizing:'border-box', textDecoration:'none',
+      padding: compact ? '20px 22px' : '30px 26px 26px',
+      border:'1px solid rgba(255,255,255,0.14)', background:'rgba(17,17,17,0.6)',
+    }}>
+      {index != null && (
+        <span style={{ fontSize:'12px', letterSpacing:'3px', color:'rgba(255,255,255,0.5)', marginBottom:'12px' }}>
+          {String(index + 1).padStart(2, '0')}
+        </span>
+      )}
+      <span style={{ fontFamily:'var(--serif)', fontStyle:'italic', fontWeight:300, lineHeight:1.4,
+        fontSize: compact ? '20px' : '25px', color:'rgba(255,255,255,0.94)' }}>{tx(a.title, lang)}</span>
+      {a.subtitle && (
+        <span style={{ marginTop:'8px', fontSize:'11px', letterSpacing:'2.5px', textTransform:'uppercase',
+          lineHeight:1.7, color:'var(--ocean)' }}>{a.subtitle}</span>
+      )}
+      {!compact && (
+        <span style={{ marginTop:'14px', fontSize:'14px', lineHeight:2, fontStyle:'italic',
+          color:'rgba(255,255,255,0.68)' }}>{firstText(a.blocks).slice(0, 40) + '…'}</span>
+      )}
+      {a.tags && a.tags.length > 0 && (
+        <span style={{ marginTop: compact ? '10px' : 'auto', paddingTop: compact ? 0 : '18px',
+          display:'flex', flexWrap:'wrap', justifyContent:'center', gap:'4px 14px' }}>
+          {a.tags.map(tag => (
+            <span key={tag} style={{ fontSize:'12px', letterSpacing:'1.5px', color:'var(--gold)' }}>{'＃' + tag}</span>
+          ))}
+        </span>
+      )}
+    </Link>
+  )
+}
+
+// 標籤篩選按鈕
+export function TagChip({ label, active, onClick }) {
+  return (
+    <button type="button" className="atm-chip" onClick={onClick} aria-pressed={active}
+      style={{ padding:'9px 18px', minHeight:'40px', fontSize:'13px', letterSpacing:'2px', cursor:'pointer',
+        border: active ? '1px solid var(--ocean)' : '1px solid rgba(255,255,255,0.22)',
+        color: active ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.7)',
+        background: active ? 'rgba(90,170,191,0.14)' : 'rgba(17,17,17,0.5)' }}>
+      {label}
+    </button>
+  )
 }

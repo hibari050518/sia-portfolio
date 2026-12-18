@@ -1,46 +1,57 @@
-import { Link } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
 import { useLang, t } from '../context/LangContext'
 import { usePageMeta } from '../hooks/usePageTitle'
+import { useIsMobile } from '../hooks/useIsMobile'
 import AtmosPage from '../components/AtmosPage'
-import { Reveal } from '../components/Atmosphere'
-import { ARTICLES, tx, firstText } from '../content/site'
+import { Reveal, ArticleCard, TagChip } from '../components/Atmosphere'
+import { ARTICLES, tx } from '../content/site'
 
-// 文章列表：首頁第二屏的形制，標題一篇一篇浮現
+// 文章列表：首頁第二屏的氛圍，文章以卡片呈現，可用標籤篩選（網址 ?tag=）
 export default function Journal() {
   const { lang } = useLang()
-  const list = ARTICLES.filter(a => !a.draft)
-  usePageMeta({ title: t('journal', lang), description: list.map(a => tx(a.title, lang)).join('、') })
+  const isMobile = useIsMobile()
+  const [params, setParams] = useSearchParams()
+  const list   = ARTICLES.filter(a => !a.draft)
+  const tags   = [...new Set(list.flatMap(a => a.tags || []))]
+  const active = tags.includes(params.get('tag')) ? params.get('tag') : ''
+  const shown  = active ? list.filter(a => (a.tags || []).includes(active)) : list
+
+  usePageMeta({ title: active ? t('journal', lang) + '：' + active : t('journal', lang),
+    description: list.map(a => tx(a.title, lang)).join('、') })
+
+  const pick = (tag) => setParams(tag ? { tag } : {}, { replace: true })
 
   return (
-    <AtmosPage>
+    <AtmosPage width={980}>
       <Reveal delay={200} as="p" style={{ fontSize:'13px', letterSpacing:'5px', textTransform:'uppercase',
         color:'var(--ocean)', marginBottom:'16px' }}>Journal</Reveal>
       <Reveal delay={450} as="h1" style={{ fontFamily:'var(--serif)', fontStyle:'italic', fontWeight:300,
         fontSize:'clamp(32px, 3.2vw, 46px)', lineHeight:1.3, color:'rgba(255,255,255,0.94)' }}>
         {t('journal', lang)}
       </Reveal>
-      <Reveal delay={650} aria-hidden="true" style={{ width:'1px', height:'64px', margin:'34px auto 18px',
+      <Reveal delay={650} aria-hidden="true" style={{ width:'1px', height:'56px', margin:'30px auto 26px',
         background:'linear-gradient(to bottom, rgba(255,255,255,0.4), transparent)' }} />
-      {list.map((a, i) => (
-        <Reveal key={a.slug} delay={850 + i * 280} style={{ marginTop:'30px' }}>
-          <Link to={'/journal/' + a.slug} style={{ display:'block', padding:'14px 0', textDecoration:'none' }}>
-            <span style={{ display:'block', fontSize:'12px', letterSpacing:'3px', color:'rgba(255,255,255,0.5)',
-              marginBottom:'10px' }}>{String(i + 1).padStart(2, '0')}</span>
-            <span style={{ display:'block', fontFamily:'var(--serif)', fontStyle:'italic', fontWeight:300,
-              fontSize:'clamp(24px, 2.4vw, 30px)', lineHeight:1.4, color:'rgba(255,255,255,0.92)' }}>
-              {tx(a.title, lang)}
-            </span>
-            {a.subtitle && (
-              <span style={{ display:'block', marginTop:'8px', fontSize:'12px', letterSpacing:'2.5px',
-                textTransform:'uppercase', color:'var(--ocean)' }}>{a.subtitle}</span>
-            )}
-            <span style={{ display:'block', margin:'14px auto 0', maxWidth:'26em', fontSize:'14px', lineHeight:2,
-              color:'rgba(255,255,255,0.66)', fontStyle:'italic' }}>
-              {firstText(a.blocks).slice(0, 44) + '…'}
-            </span>
-          </Link>
-        </Reveal>
-      ))}
+
+      <Reveal delay={800} role="group" aria-label={t('filterTags', lang)}
+        style={{ display:'flex', flexWrap:'wrap', justifyContent:'center', gap:'10px', marginBottom:'40px' }}>
+        <TagChip label={t('allTags', lang)} active={!active} onClick={() => pick('')} />
+        {tags.map(tag => (
+          <TagChip key={tag} label={'＃' + tag} active={active === tag} onClick={() => pick(tag)} />
+        ))}
+      </Reveal>
+
+      <p aria-live="polite" style={{ position:'absolute', width:'1px', height:'1px', overflow:'hidden', clip:'rect(0 0 0 0)' }}>
+        {shown.length + ' ' + t('journal', lang)}
+      </p>
+
+      <div style={{ display:'grid', gap: isMobile ? '16px' : '22px',
+        gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fill, minmax(280px, 1fr))' }}>
+        {shown.map((a, i) => (
+          <Reveal key={active + a.slug} delay={950 + i * 160} style={{ height:'100%' }}>
+            <ArticleCard a={a} index={list.indexOf(a)} lang={lang} />
+          </Reveal>
+        ))}
+      </div>
     </AtmosPage>
   )
 }

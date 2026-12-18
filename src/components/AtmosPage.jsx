@@ -4,7 +4,7 @@ import SiteNav from './SiteNav'
 import { AtmosphereStyles, StarField, Texture, useCursorTrail, BG } from './Atmosphere'
 
 // 首頁第二屏的形制：深色底、底部質感、漂浮星點，內容置中往下捲動浮現
-export default function AtmosPage({ children }) {
+export default function AtmosPage({ children, width = 560 }) {
   const isMobile = useIsMobile()
   const trail    = useCursorTrail()
 
@@ -26,7 +26,7 @@ export default function AtmosPage({ children }) {
         top: isMobile ? '52px' : 0,
         bottom: isMobile ? 'calc(62px + env(safe-area-inset-bottom, 0px))' : 0,
       }}>
-        <div style={{ maxWidth:'560px', margin:'0 auto', textAlign:'center',
+        <div style={{ maxWidth: width + 'px', margin:'0 auto', textAlign:'center',
           padding: isMobile ? '56px 32px 80px' : '22vh 24px 120px' }}>
           {children}
         </div>

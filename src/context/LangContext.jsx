@@ -80,6 +80,10 @@ const UI = {
   faq:          { zh:'常見問題', en:'FAQ',          ko:'자주 묻는 질문' },
   drafting:     { zh:'這一頁還在撰寫中。', en:'This page is being written.', ko:'이 페이지는 준비 중입니다.' },
   notFound:     { zh:'找不到這一頁', en:'Page not found', ko:'페이지를 찾을 수 없습니다' },
+  allTags:      { zh:'全部', en:'All', ko:'전체' },
+  filterTags:   { zh:'依標籤篩選', en:'Filter by tag', ko:'태그로 보기' },
+  readMore:     { zh:'繼續閱讀', en:'Read more', ko:'더 읽기' },
+  allArticles:  { zh:'全部文章', en:'All articles', ko:'모든 글' },
 }
 
 export function formatSize(value, lang) {

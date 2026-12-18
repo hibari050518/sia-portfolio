@@ -37,6 +37,14 @@ export default function Article({ kind = 'journal' }) {
           fontSize:'clamp(32px, 3.2vw, 46px)', lineHeight:1.3, color:'rgba(255,255,255,0.94)' }}>
           {title}
         </Reveal>
+        {item?.tags && item.tags.length > 0 && (
+          <Reveal delay={550} style={{ marginTop:'18px', display:'flex', flexWrap:'wrap', justifyContent:'center', gap:'4px 16px' }}>
+            {item.tags.map(tag => (
+              <Link key={tag} to={'/journal?tag=' + encodeURIComponent(tag)} style={{ padding:'8px 0',
+                fontSize:'13px', letterSpacing:'1.5px', color:'var(--gold)', textDecoration:'none' }}>{'＃' + tag}</Link>
+            ))}
+          </Reveal>
+        )}
         <Reveal delay={650} aria-hidden="true" style={{ width:'1px', height:'64px', margin:'34px auto 40px',
           background:'linear-gradient(to bottom, rgba(255,255,255,0.4), transparent)' }} />
         <ContentBlocks blocks={item?.blocks} lang={lang} compact={isMobile} />
