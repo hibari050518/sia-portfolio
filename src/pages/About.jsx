@@ -5,6 +5,8 @@ import { useWorks } from '../hooks/useSheets'
 import { useLang, t } from '../context/LangContext'
 import { useIsMobile } from '../hooks/useIsMobile'
 import { usePageMeta } from '../hooks/usePageTitle'
+import { useJsonLd } from '../hooks/useJsonLd'
+import { SITE_URL, INSTAGRAM_URL } from '../config'
 import { MobileTopBar, MobileTabBar } from '../components/MobileNav'
 import SiteNav from '../components/SiteNav'
 import SiteFooter from '../components/SiteFooter'
@@ -24,6 +26,13 @@ export default function About() {
   const [scrolled, setScrolled] = useState(false)
 
   usePageMeta({ title: t('about', lang), description: ABOUT.intro.join('') })
+  // 關於頁的結構化資料：Sia 是誰
+  useJsonLd({
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Sia', alternateName: '夏子', jobTitle: '刺青師',
+    url: SITE_URL + '/about', sameAs: [INSTAGRAM_URL],
+  })
 
   const images = (works || []).filter(w => w.image_url).map(w => w.image_url)
   const onScroll = (e) => setScrolled(e.currentTarget.scrollTop > 24)

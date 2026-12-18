@@ -1,6 +1,8 @@
 import { Link, useParams } from 'react-router-dom'
 import { useLang, t } from '../context/LangContext'
 import { usePageMeta } from '../hooks/usePageTitle'
+import { useJsonLd } from '../hooks/useJsonLd'
+import { SITE_URL } from '../config'
 import { useIsMobile } from '../hooks/useIsMobile'
 import AtmosPage from '../components/AtmosPage'
 import { Reveal, ContentBlocks } from '../components/Atmosphere'
@@ -16,6 +18,22 @@ export default function Article({ kind = 'journal' }) {
   const item  = list.find(x => x.slug === slug)
   const title = item ? tx(item.title, lang) : t('notFound', lang)
   usePageMeta({ title, description: item ? firstText(item.blocks) : '' })
+
+  // 文章的結構化資料：告訴搜尋引擎與 AI 這是 Sia 寫的文章
+  const url = SITE_URL + '/journal/' + slug
+  useJsonLd(kind === 'journal' && item && !item.draft ? {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: tx(item.title, 'zh'),
+    ...(item.subtitle ? { alternativeHeadline: item.subtitle } : {}),
+    description: firstText(item.blocks).replace(/\n/g, '').slice(0, 160),
+    inLanguage: 'zh-Hant-TW',
+    ...(item.tags?.length ? { keywords: item.tags.join(', ') } : {}),
+    ...(item.date ? { datePublished: item.date } : {}),
+    url, mainEntityOfPage: url,
+    author: { '@type': 'Person', name: 'Sia', alternateName: '夏子', url: SITE_URL + '/about' },
+    publisher: { '@type': 'Organization', name: 'Sia Tattooist', url: SITE_URL },
+  } : null)
 
   const published = ARTICLES.filter(a => !a.draft)
   const idx  = kind === 'journal' ? published.findIndex(a => a.slug === slug) : -1
