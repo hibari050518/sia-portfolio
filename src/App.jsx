@@ -35,6 +35,7 @@ function Layout() {
         <Route path="/flash/:series/:id"   element={<FlashDetail />} />
         <Route path="/loading"             element={<LoadingPage />} />
         <Route path="/services"            element={<Services />} />
+        <Route path="/services/:key"       element={<Services />} />
         <Route path="/about"               element={<About />} />
         <Route path="/booking"             element={<Booking />} />
         <Route path="/journal"             element={<Journal />} />

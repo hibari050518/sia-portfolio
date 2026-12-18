@@ -81,6 +81,8 @@ const UI = {
   services:     { zh:'服務與流程', en:'Services and process', ko:'서비스와 과정' },
   moreDetails:  { zh:'詳細說明', en:'Details', ko:'자세히 보기' },
   lessDetails:  { zh:'收起', en:'Close', ko:'접기' },
+  prevStep:     { zh:'上一步', en:'Previous', ko:'이전' },
+  nextStep:     { zh:'下一步', en:'Next', ko:'다음' },
   drafting:     { zh:'這一頁還在撰寫中。', en:'This page is being written.', ko:'이 페이지는 준비 중입니다.' },
   faqEmpty:     { zh:'常見問題整理中。想先問什麼，歡迎 LINE 私訊。', en:'The FAQ is being written. Feel free to ask on LINE in the meantime.', ko:'자주 묻는 질문을 준비 중입니다. 궁금한 점은 LINE으로 문의해 주세요.' },
   notFound:     { zh:'找不到這一頁', en:'Page not found', ko:'페이지를 찾을 수 없습니다' },
