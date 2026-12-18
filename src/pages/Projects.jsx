@@ -137,8 +137,7 @@ export default function Projects() {
       <style>{STYLE}</style>
       <MobileTopBar />
       {background}
-      <h1 style={{ position:'absolute', top:'78px', left:0, right:0, zIndex:20, textAlign:'center',
-        fontSize:'12px', fontWeight:400, letterSpacing:'5px', color:'rgba(255,255,255,0.75)' }}>{t('projects', lang)}</h1>
+      <h1 style={{ position:'absolute', width:'1px', height:'1px', overflow:'hidden', clip:'rect(0 0 0 0)' }}>{t('projects', lang)}</h1>
       <div style={{ position:'absolute', zIndex:20, left:0, right:0, bottom:'calc(62px + env(safe-area-inset-bottom, 0px))',
         display:'flex', flexDirection:'column', alignItems:'center', gap:'14px', padding:'12px 16px 22px' }}>
         {total ? info : empty}

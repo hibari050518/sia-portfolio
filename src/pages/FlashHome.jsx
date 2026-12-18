@@ -163,11 +163,11 @@ export default function FlashHome() {
         background:'linear-gradient(to bottom, rgba(17,17,17,0.60) 0%, rgba(17,17,17,0) 22%, rgba(17,17,17,0) 42%, rgba(17,17,17,0.82) 72%, rgba(17,17,17,0.97) 100%)' }} />
       {activeIdx > 0 && (
         <div onClick={() => go(-1)}
-          style={{ position:'absolute', left:0, top:'52px', bottom:'calc(62px + env(safe-area-inset-bottom, 0px))', width:'52px', zIndex:20, cursor:'pointer' }} />
+          style={{ position:'absolute', left:0, top:'var(--topbar)', bottom:'calc(62px + env(safe-area-inset-bottom, 0px))', width:'52px', zIndex:20, cursor:'pointer' }} />
       )}
       {activeIdx < total - 1 && (
         <div onClick={() => go(1)}
-          style={{ position:'absolute', right:'60px', top:'52px', bottom:'calc(62px + env(safe-area-inset-bottom, 0px))', width:'52px', zIndex:20, cursor:'pointer' }} />
+          style={{ position:'absolute', right:'60px', top:'var(--topbar)', bottom:'calc(62px + env(safe-area-inset-bottom, 0px))', width:'52px', zIndex:20, cursor:'pointer' }} />
       )}
       <div style={{
         position:'absolute', left:'72px',
@@ -179,7 +179,7 @@ export default function FlashHome() {
       {total > 1 && (
         <div style={{
           position:'absolute', right:'14px',
-          top:'calc(52px + 20px)',
+          top:'calc(var(--topbar) + 20px)',
           bottom:'calc(62px + env(safe-area-inset-bottom, 0px) + 150px)',
           zIndex:20,
           display:'flex', flexDirection:'column', justifyContent:'center',

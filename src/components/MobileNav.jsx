@@ -33,7 +33,7 @@ function MobileMenu({ onClose }) {
     <div id="mobile-menu" role="dialog" aria-modal="true" aria-label={t('menu', lang)} style={{
       position:'fixed', inset:0, zIndex:400, background:'rgba(14,14,14,0.97)',
       display:'flex', flexDirection:'column', overflowY:'auto',
-      padding:'0 28px calc(36px + env(safe-area-inset-bottom, 0px))',
+      padding:'env(safe-area-inset-top, 0px) 28px calc(36px + env(safe-area-inset-bottom, 0px))',
     }}>
       <div style={{ height:'52px', flex:'none', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
         <span style={{ fontSize:'13px', letterSpacing:'4px', color:'rgba(255,255,255,0.88)', fontFamily:'var(--serif)' }}>SIA TATTOOIST</span>
@@ -75,8 +75,9 @@ export function MobileTopBar() {
     <>
       <div style={{
         position: 'fixed', top: 0, left: 0, right: 0,
-        height: '52px',
-        background: 'rgba(14,14,14,0.96)',
+        height: 'var(--topbar)', boxSizing: 'border-box',
+        paddingTop: 'env(safe-area-inset-top, 0px)',
+        background: '#0e0e0e',
         borderBottom: '0.5px solid rgba(255,255,255,0.07)',
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
         padding: '0 8px 0 18px',
@@ -113,22 +114,28 @@ export function MobileTopBar() {
           </button>
         </div>
       </div>
+      <MobileWorkSwitch />
       {open && <MobileMenu onClose={close} />}
     </>
   )
 }
 
 // ── 底部 Tab Bar ──────────────────────────────────
+// 作品、認領圖、計畫合併成一格「作品」，進去後上方可以切換
+const WORK_PATHS = ['/works', '/flash', '/projects']
+
 export function MobileTabBar() {
   const { pathname } = useLocation()
   const { lang } = useLang()
-  const isWorks = pathname.startsWith('/works')
-  const isFlash = pathname.startsWith('/flash')
-  const isAbout = pathname.startsWith('/about')
-  const isJournal = pathname.startsWith('/journal') || pathname.startsWith('/info')
+  const tabs = [
+    { to: '/works',   key: 'works',   active: WORK_PATHS.some(p => pathname.startsWith(p)) },
+    { to: '/journal', key: 'journal', active: pathname.startsWith('/journal') || pathname.startsWith('/info') },
+    { to: '/about',   key: 'about',   active: pathname.startsWith('/about') },
+    { to: '/faq',     key: 'faq',     active: pathname.startsWith('/faq') },
+  ]
   const isBooking = pathname.startsWith('/booking')
 
-  const tabStyle = (active) => ({
+  const tabStyle = {
     flex: 1,
     display: 'flex', flexDirection: 'column',
     alignItems: 'center', justifyContent: 'center',
@@ -136,21 +143,26 @@ export function MobileTabBar() {
     textDecoration: 'none',
     paddingBottom: 'env(safe-area-inset-bottom, 0px)',
     position: 'relative',
-  })
-
+  }
   const labelStyle = (active) => ({
     fontSize: '10px',
     letterSpacing: '2.5px',
     textTransform: 'uppercase',
+    whiteSpace: 'nowrap',
     color: active ? ACTIVE : DIM,
     fontFamily: active ? 'var(--serif)' : 'inherit',
     fontStyle: active ? 'italic' : 'normal',
     fontWeight: active ? 300 : 400,
     transition: 'color 0.25s, font-style 0.25s',
   })
+  const dot = (
+    <div style={{ width:'3px', height:'3px', borderRadius:'50%',
+      background:'rgba(255,255,255,0.55)', position:'absolute',
+      bottom:'calc(env(safe-area-inset-bottom, 0px) + 8px)' }} />
+  )
 
   return (
-    <div style={{
+    <nav aria-label="Main" style={{
       position: 'fixed', bottom: 0, left: 0, right: 0,
       height: 'calc(62px + env(safe-area-inset-bottom, 0px))',
       background: 'rgba(10,10,10,0.88)',
@@ -160,49 +172,47 @@ export function MobileTabBar() {
       display: 'flex',
       zIndex: 200,
     }}>
-      <Link to="/works" style={tabStyle(isWorks)}>
-        <span style={labelStyle(isWorks)}>{t('works', lang)}</span>
-        {isWorks && (
-          <div style={{ width:'3px', height:'3px', borderRadius:'50%',
-            background:'rgba(255,255,255,0.55)', position:'absolute',
-            bottom:'calc(env(safe-area-inset-bottom, 0px) + 8px)' }} />
-        )}
-      </Link>
-
-      <Link to="/flash" style={tabStyle(isFlash)}>
-        <span style={labelStyle(isFlash)}>{t('flash', lang)}</span>
-        {isFlash && (
-          <div style={{ width:'3px', height:'3px', borderRadius:'50%',
-            background:'rgba(255,255,255,0.55)', position:'absolute',
-            bottom:'calc(env(safe-area-inset-bottom, 0px) + 8px)' }} />
-        )}
-      </Link>
-
-      <Link to="/about" style={tabStyle(isAbout)}>
-        <span style={labelStyle(isAbout)}>{t('about', lang)}</span>
-        {isAbout && (
-          <div style={{ width:'3px', height:'3px', borderRadius:'50%',
-            background:'rgba(255,255,255,0.55)', position:'absolute',
-            bottom:'calc(env(safe-area-inset-bottom, 0px) + 8px)' }} />
-        )}
-      </Link>
-
-      <Link to="/journal" style={tabStyle(isJournal)}>
-        <span style={labelStyle(isJournal)}>{t('journal', lang)}</span>
-        {isJournal && (
-          <div style={{ width:'3px', height:'3px', borderRadius:'50%',
-            background:'rgba(255,255,255,0.55)', position:'absolute',
-            bottom:'calc(env(safe-area-inset-bottom, 0px) + 8px)' }} />
-        )}
-      </Link>
-
-      <Link to="/booking" style={tabStyle(isBooking)}>
+      {tabs.map(tab => (
+        <Link key={tab.to} to={tab.to} style={tabStyle} aria-current={tab.active ? 'page' : undefined}>
+          <span style={labelStyle(tab.active)}>{t(tab.key, lang)}</span>
+          {tab.active && dot}
+        </Link>
+      ))}
+      <Link to="/booking" style={tabStyle} aria-current={isBooking ? 'page' : undefined}>
         <span style={{
           fontSize:'10px', letterSpacing:'2.5px', textTransform:'uppercase',
           color: WARM, fontFamily: isBooking ? 'var(--serif)' : 'inherit',
           fontStyle: isBooking ? 'italic' : 'normal', whiteSpace:'nowrap',
         }}>{t('booking', lang)}</span>
       </Link>
-    </div>
+    </nav>
+  )
+}
+
+// ── 作品分頁上方的切換：作品・認領圖・計畫 ──────────
+export function MobileWorkSwitch() {
+  const { pathname } = useLocation()
+  const { lang } = useLang()
+  if (!WORK_PATHS.includes(pathname)) return null
+  return (
+    <nav aria-label={t('works', lang)} style={{
+      position:'fixed', top:'var(--topbar)', left:0, right:0, zIndex:150, height:'46px',
+      display:'flex', justifyContent:'center', alignItems:'center', gap:'28px',
+      background:'linear-gradient(to bottom, rgba(14,14,14,0.88), rgba(14,14,14,0))',
+      pointerEvents:'none',
+    }}>
+      {[['/works', 'works'], ['/flash', 'flash'], ['/projects', 'projects']].map(([to, key]) => {
+        const active = pathname === to
+        return (
+          <Link key={to} to={to} aria-current={active ? 'page' : undefined} style={{
+            pointerEvents:'auto', padding:'10px 2px', textDecoration:'none',
+            fontSize:'12px', letterSpacing:'3px',
+            color: active ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.55)',
+            fontFamily: active ? 'var(--serif)' : 'inherit', fontStyle: active ? 'italic' : 'normal',
+            borderBottom: active ? '1px solid rgba(255,255,255,0.6)' : '1px solid transparent',
+          }}>{t(key, lang)}</Link>
+        )
+      })}
+    </nav>
   )
 }

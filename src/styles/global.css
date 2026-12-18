@@ -33,7 +33,12 @@
   padding: 0;
 }
 
+:root {
+  --topbar: calc(52px + env(safe-area-inset-top, 0px));
+}
+
 html {
+  background: #111;
   -webkit-text-size-adjust: none;
   -webkit-font-smoothing: antialiased;
 }
@@ -84,7 +89,12 @@ body::after {
 
 /* -- Mobile global resets -- */
 @media (max-width: 768px) {
-  html {
+  :root {
+  --topbar: calc(52px + env(safe-area-inset-top, 0px));
+}
+
+html {
+  background: #111;
     height: -webkit-fill-available;
   }
   body {

@@ -29,14 +29,14 @@ export default function AtmosPage({ children, width = 560, progress = false }) {
           pointerEvents:'none', background:`linear-gradient(to bottom, ${BG} 30%, rgba(17,17,17,0))` }} />
       )}
       {progress && (
-        <div aria-hidden="true" style={{ position:'absolute', left:0, right:0, top: isMobile ? '52px' : 0,
+        <div aria-hidden="true" style={{ position:'absolute', left:0, right:0, top: isMobile ? 'var(--topbar)' : 0,
           height:'2px', zIndex:40, background:'rgba(255,255,255,0.06)', pointerEvents:'none' }}>
           <div style={{ height:'100%', width:(ratio * 100).toFixed(1) + '%', background:'var(--ocean)' }} />
         </div>
       )}
       <main className="atm-scroll" onScroll={onScroll} style={{
         position:'absolute', left:0, right:0, zIndex:10, overflowY:'auto', WebkitOverflowScrolling:'touch',
-        top: isMobile ? '52px' : 0,
+        top: isMobile ? 'var(--topbar)' : 0,
         bottom: isMobile ? 'calc(62px + env(safe-area-inset-bottom, 0px))' : 0,
       }}>
         <div style={{ maxWidth: width + 'px', margin:'0 auto', textAlign:'center',

@@ -166,7 +166,7 @@ export default function FlashSeries() {
       <MobileTopBar />
 
       <div style={{
-        position:'absolute', top:'52px',
+        position:'absolute', top:'var(--topbar)',
         bottom:'calc(62px + env(safe-area-inset-bottom, 0px))',
         left:0, right:0, display:'flex', flexDirection:'column', zIndex:1,
       }}>

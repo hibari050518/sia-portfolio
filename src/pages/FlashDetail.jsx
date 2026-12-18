@@ -178,7 +178,7 @@ export default function FlashDetail() {
       {prev && (
         <Link to={'/flash/' + encodeURIComponent(decoded) + '/' + prev.id}
           style={{
-            position:'absolute', left:0, top:'52px', height:'52vh',
+            position:'absolute', left:0, top:'var(--topbar)', height:'52vh',
             width:'52px', zIndex:30,
             display:'flex', alignItems:'center', justifyContent:'center',
             textDecoration:'none',
@@ -194,7 +194,7 @@ export default function FlashDetail() {
       {next && (
         <Link to={'/flash/' + encodeURIComponent(decoded) + '/' + next.id}
           style={{
-            position:'absolute', right:0, top:'52px', height:'52vh',
+            position:'absolute', right:0, top:'var(--topbar)', height:'52vh',
             width:'52px', zIndex:30,
             display:'flex', alignItems:'center', justifyContent:'center',
             textDecoration:'none',
@@ -227,7 +227,7 @@ export default function FlashDetail() {
       )}
 
       <div style={{
-        position:'absolute', top:'52px',
+        position:'absolute', top:'var(--topbar)',
         bottom:'calc(62px + env(safe-area-inset-bottom, 0px))',
         left:0, right:0, overflowY:'auto', WebkitOverflowScrolling:'touch',
       }}>

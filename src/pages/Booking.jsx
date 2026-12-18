@@ -87,7 +87,7 @@ export default function Booking() {
         background:'linear-gradient(to bottom, rgba(17,17,17,0.7) 0%, rgba(17,17,17,0.35) 30%, rgba(17,17,17,0.55) 70%, rgba(17,17,17,0.95) 100%)' }} />
       {!isMobile && <SiteNav />}
       <div style={{ position:'absolute', zIndex:15, left:0, right:0,
-        top: isMobile ? '52px' : 0,
+        top: isMobile ? 'var(--topbar)' : 0,
         bottom: isMobile ? 'calc(62px + env(safe-area-inset-bottom, 0px))' : 0,
         overflowY:'auto', display:'flex', flexDirection:'column' }}>
         <div style={{ margin:'auto', padding: isMobile ? '20px 0' : '110px 0 60px',

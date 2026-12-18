@@ -102,7 +102,7 @@ export default function About() {
       <AtmosphereStyles />
       <MobileTopBar />
       <StarField />
-      <main className="atm-scroll" style={{ position:'absolute', top:'52px', left:0, right:0, zIndex:10,
+      <main className="atm-scroll" style={{ position:'absolute', top:'var(--topbar)', left:0, right:0, zIndex:10,
         bottom:'calc(62px + env(safe-area-inset-bottom, 0px))', overflowY:'auto', WebkitOverflowScrolling:'touch' }}>
         <section style={{ position:'relative', height:'60vh', overflow:'hidden' }}>
           <BreathingSides images={images} width="50%" />
