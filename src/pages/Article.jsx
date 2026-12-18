@@ -20,8 +20,24 @@ export default function Article({ kind = 'journal' }) {
   const idx  = kind === 'journal' ? published.findIndex(a => a.slug === slug) : -1
   const next = idx >= 0 && idx < published.length - 1 ? published[idx + 1] : null
 
+  // 閱讀時間：中文約每分鐘 400 字
+  const chars   = (item?.blocks || []).reduce((n, b) => n + String(tx(b.text, lang) || '').replace(/\s/g, '').length, 0)
+  const minutes = Math.max(1, Math.round(chars / 400))
+  const minText = lang === 'en' ? minutes + ' min read' : lang === 'ko' ? minutes + '분' : '約 ' + minutes + ' 分鐘'
+  // 段落目錄：兩個以上段落標題才顯示
+  const sections = (item?.blocks || []).map((b, i) => ({ b, i })).filter(x => x.b.t === 'h2')
+  const reduce = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const jumpTo = (i) => {
+    const el = document.getElementById('sec-' + i)
+    if (el) el.scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'start' })
+  }
+  const toTop = () => {
+    const main = document.querySelector('main')
+    if (main) main.scrollTo({ top: 0, behavior: reduce() ? 'auto' : 'smooth' })
+  }
+
   return (
-    <AtmosPage>
+    <AtmosPage progress>
       <Reveal delay={100}>
         <Link to="/journal" style={{ display:'inline-block', fontSize:'12px', letterSpacing:'3px',
           textTransform:'uppercase', color:'rgba(255,255,255,0.6)', padding:'10px 0', marginBottom:'26px' }}>
@@ -45,8 +61,24 @@ export default function Article({ kind = 'journal' }) {
             ))}
           </Reveal>
         )}
-        <Reveal delay={650} aria-hidden="true" style={{ width:'1px', height:'64px', margin:'34px auto 40px',
+        {item && !item.draft && (
+          <Reveal delay={600} as="p" style={{ marginTop:'10px', fontSize:'12px', letterSpacing:'2px',
+            color:'rgba(255,255,255,0.55)' }}>{minText}</Reveal>
+        )}
+        <Reveal delay={650} aria-hidden="true" style={{ width:'1px', height:'64px', margin:'30px auto 34px',
           background:'linear-gradient(to bottom, rgba(255,255,255,0.4), transparent)' }} />
+        {sections.length >= 2 && (
+          <Reveal delay={750} as="nav" aria-label={t('tocTitle', lang)} style={{ marginBottom:'30px' }}>
+            <p style={{ fontSize:'12px', letterSpacing:'4px', color:'var(--ocean)', marginBottom:'10px' }}>{t('tocTitle', lang)}</p>
+            {sections.map(({ b, i }) => (
+              <button key={i} type="button" onClick={() => jumpTo(i)} style={{ display:'block', margin:'0 auto',
+                padding:'8px 4px', minHeight:'40px', fontSize:'15px', letterSpacing:'1px', lineHeight:1.6,
+                color:'rgba(255,255,255,0.78)', cursor:'pointer', whiteSpace:'pre-line' }}>
+                {String(tx(b.text, lang)).replace(/\n/g, ' ')}
+              </button>
+            ))}
+          </Reveal>
+        )}
         <ContentBlocks blocks={item?.blocks} lang={lang} compact={isMobile} />
         {item && item.draft && (!item.blocks || item.blocks.length === 0) && (
           <Reveal as="p" style={{ fontSize:'14px', letterSpacing:'2px', color:'rgba(255,255,255,0.6)' }}>
@@ -62,7 +94,9 @@ export default function Article({ kind = 'journal' }) {
               fontSize:'22px', color:'rgba(255,255,255,0.9)' }}>{tx(next.title, lang) + ' →'}</span>
           </Link>
         )}
-        <p style={{ marginTop:'40px', fontSize:'12px', letterSpacing:'2px', color:'rgba(255,255,255,0.3)' }}>© SIA TATTOOIST</p>
+        <button type="button" onClick={toTop} style={{ marginTop:'26px', padding:'10px 4px', fontSize:'12px',
+          letterSpacing:'3px', color:'rgba(255,255,255,0.6)', cursor:'pointer' }}>{t('backToTop', lang) + ' ↑'}</button>
+        <p style={{ marginTop:'30px', fontSize:'12px', letterSpacing:'2px', color:'rgba(255,255,255,0.3)' }}>© SIA TATTOOIST</p>
       </Reveal>
     </AtmosPage>
   )

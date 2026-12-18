@@ -269,7 +269,7 @@ export function ContentBlocks({ blocks, lang, compact }) {
         fontSize:'18px', color:'rgba(255,255,255,0.55)' }}>{b.text}</Reveal>
     )
     if (b.t === 'h2') return (
-      <Reveal key={i} style={{ margin: compact ? '64px 0 22px' : '96px 0 28px' }}>
+      <Reveal key={i} id={'sec-' + i} style={{ margin: compact ? '64px 0 22px' : '96px 0 28px', scrollMarginTop: compact ? '44px' : '120px' }}>
         {b.en && <p style={{ fontSize:'12px', letterSpacing:'4.5px', textTransform:'uppercase',
           color:'var(--ocean)', marginBottom:'14px' }}>{b.en}</p>}
         <h2 style={{ fontFamily:'var(--serif)', fontStyle:'italic', fontWeight:300, whiteSpace:'pre-line',

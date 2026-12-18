@@ -84,6 +84,8 @@ const UI = {
   filterTags:   { zh:'依標籤篩選', en:'Filter by tag', ko:'태그로 보기' },
   readMore:     { zh:'繼續閱讀', en:'Read more', ko:'더 읽기' },
   allArticles:  { zh:'全部文章', en:'All articles', ko:'모든 글' },
+  tocTitle:     { zh:'本篇段落', en:'In this article', ko:'목차' },
+  backToTop:    { zh:'回到頂端', en:'Back to top', ko:'맨 위로' },
 }
 
 export function formatSize(value, lang) {
