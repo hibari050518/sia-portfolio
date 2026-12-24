@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 import { SITE_URL } from '../config'
 
-const BASE_TITLE = 'Sia — 靈性刺青作品集'
-const BASE_DESC  = 'Sia 靈性刺青師的作品集與認領圖'
+const BASE_TITLE = 'Sia — 刺青作品集'
+const BASE_DESC  = 'Sia 刺青師的作品集與認領圖'
 
 function setMeta(selector, create, attr, value) {
   let el = document.head.querySelector(selector)

@@ -1,5 +1,6 @@
 // 草稿（還不能公開的內容）在另一個檔案：正式站建置時不會被放進網站程式碼
 import DRAFTS from './drafts.js'
+import PUB from './published.js'
 // ═══════════════════════════════════════════════════
 // 網站文字內容 — 「關於」「文章」「說明頁」都在這裡改
 //
@@ -153,12 +154,13 @@ export const ARTICLES = [
       { t: 'p', text: '它照亮你的意念，也照亮我能提供的方向，\n讓我們在創作的入口，站在更接近的位置上。' },
     ],
   },
-  // 還沒寫好的文章放在 drafts.js
+  // 後來公開的文章在 published.js；還沒寫好的在 drafts.js
+  ...PUB.articles,
   ...DRAFTS.articles,
 ]
 
 // ── 說明頁（還沒寫，先保留位置）──
-export const INFO_PAGES = [...DRAFTS.info]
+export const INFO_PAGES = [...PUB.info, ...DRAFTS.info]
 
 // 第一段文字（用在搜尋結果的頁面說明）
 export function firstText(blocks) {
@@ -180,15 +182,15 @@ export const FOOTER = {
 // 依客人所在的階段分類（取自 Notion「Ask Kelly」筆記：構思中／要預約／已有刺青）
 // 內容來源：Notion「網站常見問題」資料庫。draft: true 的題目只在預覽網址顯示
 export const FAQ_STAGES = ['構思中', '準備預約', '已經刺青']
-export const FAQ = [...DRAFTS.faq]
+export const FAQ = [...PUB.faq, ...DRAFTS.faq]
 
 // ── 計畫（有日期的事：認領圖檔期、攝影計畫、VJ 演出、策展、活動）──
 // 內容來源：Notion「網站計畫」資料庫。日期用 YYYY-MM-DD；狀態（即將舉行／進行中／已結束）依日期自動判斷
 // 以下三筆是範例草稿，只在預覽網址顯示，請在 Notion 改成真的內容
 export const PROJECTS = [...DRAFTS.projects]
 
-// 服務與流程（Wix 原文，目前是草稿：正式站沒有這份資料時，頁面會轉到預約頁）
-export const SERVICES = DRAFTS.services || null
+// 服務與流程（Wix 原文）。還沒公開的服務放在 drafts.js，只有預覽網址會排在最前面
+export const SERVICES = { ...PUB.services, items: [...(DRAFTS.services?.items || []), ...PUB.services.items] }
 
 // 依日期判斷計畫狀態
 export function projectStatus(p, today = new Date().toISOString().slice(0, 10)) {

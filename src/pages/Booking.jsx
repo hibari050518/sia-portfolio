@@ -107,7 +107,7 @@ export default function Booking() {
       <Reveal delay={300} as="h1" style={serif('clamp(28px, 3vw, 42px)', { lineHeight:1.35, color:'rgba(255,255,255,0.95)', marginBottom:'16px' })}>
         {SERVICES ? SERVICES.waysTitle : t('bookingTitle', lang)}
       </Reveal>
-      {SERVICES ? (
+      {SERVICES && SERVICES.items.length >= 3 ? (
         <Reveal delay={450} as="p" style={{ whiteSpace:'pre-line', fontSize: m ? '15px' : '16px', lineHeight:2,
           color:'rgba(255,255,255,0.75)', marginBottom: m ? '34px' : '48px' }}>{SERVICES.waysIntro}</Reveal>
       ) : <div style={{ height: m ? '18px' : '30px' }} />}

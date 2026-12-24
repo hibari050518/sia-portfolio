@@ -4,6 +4,7 @@ import { writeFileSync, existsSync } from 'node:fs'
 import Papa from 'papaparse'
 import { SHEET_ID, WORKS_SHEET, FLASH_SHEET, SITE_URL } from '../src/config.js'
 import { ARTICLES, INFO_PAGES, PROJECTS } from '../src/content/site.js'
+import PUB from '../src/content/published.js'
 
 const DIST = new URL('../dist/', import.meta.url)
 if (!existsSync(DIST)) { console.error('sitemap: dist/ not found, run vite build first'); process.exit(1) }
@@ -29,6 +30,7 @@ const paths = new Set([
   ...PROJECTS.filter(p => !p.draft).map(p => '/projects/' + seg(p.slug)),
   ...ARTICLES.filter(a => !a.draft).map(a => '/journal/' + seg(a.slug)),
   ...INFO_PAGES.filter(p => !p.draft).map(p => '/info/' + seg(p.slug)),
+  ...PUB.services.items.map(i => '/services/' + seg(i.key)),
 ])
 
 try {
